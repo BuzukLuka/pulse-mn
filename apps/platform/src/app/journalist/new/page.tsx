@@ -5,7 +5,7 @@ import ContentForm from "@/components/ContentForm";
 export default function NewContent() {
   return (
     <RequireRole roles={["journalist"]}>
-      <h1>Шинэ контент</h1>
+      <h1>Мэдээ байршуулах</h1>
       <ContentForm onDone={(c) => { window.location.href = `/journalist/${c.id}?sent=1`; }} />
     </RequireRole>
   );

@@ -1,6 +1,6 @@
 "use client";
 import { fmtDate } from "./labels";
-import { progressColor } from "./map";
+export const progressColor = (p = 0) => (p >= 100 ? "#2f7d5b" : p >= 50 ? "#255f9e" : p > 0 ? "#5b4bb7" : "#9aa5b1");
 
 /** Явцын мөр (0–100%). */
 export function Progress({ value }: { value: number }) {

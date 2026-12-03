@@ -1,5 +1,5 @@
 "use client";
-import { api, DeadlineLine, fmtDate, PledgeBadge, PledgeBar, PledgeMap, Progress, useAuth, type Pledge, type PledgeUpdate, type Politician } from "@pulse/shared";
+import { api, DeadlineLine, fmtDate, PledgeBadge, PledgeBar, PLEDGE_LABEL, Progress, useAuth, type Pledge, type PledgeUpdate, type Politician } from "@pulse/shared";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import ComplaintForm from "@/components/ComplaintForm";
@@ -18,11 +18,10 @@ export default function PoliticianPage() {
   if (err) return <div className="alert error">{err}</div>;
   if (!p) return <p className="muted">Ачаалж байна…</p>;
   const pledges = p.pledges ?? [];
-  const points = pledges.filter((x) => x.lat != null && x.lng != null).map((x) => ({ id: x.id, lat: x.lat!, lng: x.lng!, title: x.text, subtitle: x.location_name, progress: x.progress }));
   const avg = pledges.length ? Math.round(pledges.reduce((s, x) => s + (x.progress ?? 0), 0) / pledges.length) : 0;
   return (
     <>
-      <a href="/pledges">← Амлалтууд</a>
+      <a href="/pledges">← Амлалтын хяналт</a>
       <div className="member" style={{ marginTop: 12 }}>
         {p.photo_url && <img src={p.photo_url} alt={p.name} style={{ width: 88, height: 88 }} />}
         <div>
@@ -36,13 +35,12 @@ export default function PoliticianPage() {
         </div>
       </div>
       <div className="grid g-2" style={{ marginTop: 16 }}>
-        <div className="card"><h3>Биелэлт (төлвөөр)</h3>{p.stats.total ? <PledgeBar stats={p.stats} /> : <small className="muted">Амлалт бүртгэгдээгүй</small>}</div>
+        <div className="card"><h3>Биелэлт (төлвөөр)</h3>{p.stats.total ? <PledgeBar stats={p.stats} /> : <span className="badge gray">Мэдээлэл байхгүй</span>}</div>
         <div className="card"><h3>Дундаж явц</h3><div className="row"><div style={{ flex: 1 }}><Progress value={avg} /></div><b>{avg}%</b></div>
           <small className="muted">{pledges.length} амлалт · {pledges.filter((x) => x.deadline && new Date(x.deadline) < new Date() && x.progress < 100).length} нь хугацаа хэтэрсэн</small></div>
       </div>
-      {points.length > 0 && <><h2>Мөрийн хөтөлбөрийн байршлууд</h2><PledgeMap points={points} height={380} /></>}
       <h2>Амлалтууд</h2>
-      {pledges.length === 0 && <p className="muted">Мөрийн хөтөлбөрийн амлалт хараахан бүртгэгдээгүй. Pulse.mn эх сурвалжтайгаар оруулна.</p>}
+      {pledges.length === 0 && <div className="card"><span className="badge gray">Мэдээлэл байхгүй</span><p className="muted" style={{ marginBottom: 0 }}>Энэ гишүүний мөрийн хөтөлбөр, амлалт Pulse.mn-д хараахан бүртгэгдээгүй. Эх сурвалжтай амлалтыг админ бүртгэнэ.</p></div>}
       {pledges.map((pl) => (
         <div key={pl.id} className="card">
           <div className="row spread"><div><b>{pl.text}</b>
@@ -67,7 +65,7 @@ export default function PoliticianPage() {
               <h3 style={{ marginTop: 16 }}>Нотлох баримт</h3>
               {open.evidence?.length ? open.evidence.map((e) => <div key={e.id} className="muted">📎 {fmtDate(e.date)} · {e.source}{e.url && <> · <a href={e.url} target="_blank" rel="noreferrer">холбоос</a></>}{e.note && ` — ${e.note}`}</div>) : <p className="muted">Баримт бүртгэгдээгүй — «мэдээлэл дутуу».</p>}
               <h3 style={{ marginTop: 12 }}>Төлвийн түүх</h3>
-              {open.history?.map((h) => <div key={h.id} className="muted">{fmtDate(h.created_at)} · {h.old_status} → <b>{h.new_status}</b> · {h.reason}</div>)}
+              {open.history?.map((h) => <div key={h.id} className="muted">{fmtDate(h.created_at)} · {PLEDGE_LABEL[h.old_status]} → <b>{PLEDGE_LABEL[h.new_status]}</b> · {h.reason}</div>)}
               <div style={{ marginTop: 12 }}><ComplaintForm targetType="pledge" targetId={pl.id} /></div>
             </div>
           )}

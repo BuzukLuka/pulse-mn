@@ -12,7 +12,7 @@ function Inner() {
   const [newsrooms, setNewsrooms] = useState<PersonCard[]>([]); const [pick, setPick] = useState(""); const [sendErr, setSendErr] = useState("");
   const loadHist = () => api<HistoryItem[]>(`/content/${id}/history/`).then(setHist).catch(() => {});
   useEffect(() => {
-    api<Content>(`/content/${id}/`).then(setC).catch(() => setErr("Контент олдсонгүй."));
+    api<Content>(`/content/${id}/`).then(setC).catch(() => setErr("Мэдээ олдсонгүй."));
     loadHist();
     api<PersonCard[]>("/newsrooms/", { auth: false }).then(setNewsrooms).catch(() => {});
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -26,9 +26,9 @@ function Inner() {
   const editable = c.status === "draft" || c.status === "changes_requested";
   return (
     <>
-      <a href="/journalist">← Миний контент</a>
+      <a href="/journalist">← Миний мэдээ</a>
       <div className="row spread" style={{ marginTop: 8 }}><h1>{c.title}</h1><StatusBadge status={c.status} /></div>
-      {sent && <Alert tone="ok">Амжилттай илгээгдлээ. Таны контент редакторын шалгалтад орлоо.</Alert>}
+      {sent && <Alert tone="ok">Амжилттай илгээгдлээ. Таны мэдээ редакторын шалгалтад орлоо.</Alert>}
       {c.status === "changes_requested" && <Alert>Редакторын тайлбар: <b>{c.review_reason}</b> — засаад дахин илгээнэ үү.</Alert>}
       {c.status === "rejected" && <Alert>Татгалзсан. Шалтгаан: <b>{c.review_reason}</b></Alert>}
       {c.status === "under_review" && <Alert tone="info">Шалгалтад байна. Илгээсэн: {fmtDateTime(c.submitted_at)} ·

@@ -94,7 +94,7 @@ export default function MyContent() {
   }
   return (
     <RequireRole roles={["journalist"]}><div className="dash">
-      <div className="page-head"><h1>Миний контент</h1><a className="btn" href="/journalist/new">+ Шинэ контент</a></div>
+      <div className="page-head"><h1>Миний мэдээ</h1><a className="btn" href="/journalist/new">+ Мэдээ байршуулах</a></div>
       <VerificationBanner />
       {sum && (
         <div className="kpis">
@@ -127,7 +127,7 @@ export default function MyContent() {
         </div>
       )}
       {msg && <Alert tone="ok">{msg}</Alert>}
-      {loaded && items.length === 0 && <p className="muted">Контент алга. Эхний мэдээгээ оруулаарай.</p>}
+      {loaded && items.length === 0 && <p className="muted">Мэдээ алга. Эхний мэдээгээ байршуулаарай.</p>}
       {items.map((c) => (
         <div key={c.id} className="card row spread" style={{ alignItems: "flex-start" }}>
           <input type="checkbox" checked={sel.includes(c.id)} onChange={() => toggle(c.id)} style={{ marginTop: 4 }} aria-label="Сонгох" />

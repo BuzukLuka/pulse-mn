@@ -15,7 +15,7 @@ export default function ContentAdmin() {
   }
   return (
     <RequireRole roles={["admin"]}>
-      <h1>Контент хяналт</h1>{err && <Alert>{err}</Alert>}
+      <h1>Мэдээний хяналт</h1>{err && <Alert>{err}</Alert>}
       <div className="card row">
         <input style={{ flex: 1 }} placeholder="Гарчигаар хайх" value={q} onChange={(e) => setQ(e.target.value)} />
         <select value={status} onChange={(e) => setStatus(e.target.value)}><option value="">Бүх төлөв</option>

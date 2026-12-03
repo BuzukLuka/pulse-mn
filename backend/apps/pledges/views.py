@@ -34,6 +34,8 @@ class PoliticianViewSet(viewsets.ModelViewSet):
             qs = qs.filter(term_year=p["term_year"])
         if p.get("constituency"):
             qs = qs.filter(constituency_number=p["constituency"])
+        if p.get("parliament"):  # зөвхөн parliament.mn-ээс импортолсон УИХ-ын гишүүд
+            qs = qs.filter(parliament_id__isnull=False)
         if p.get("system"):
             qs = qs.filter(election_system=p["system"])
         if p.get("category"):
@@ -116,6 +118,8 @@ class PledgeViewSet(viewsets.ModelViewSet):
             qs = qs.filter(status=p["status"])
         if p.get("constituency"):
             qs = qs.filter(politician__constituency_number=p["constituency"])
+        if p.get("parliament"):
+            qs = qs.filter(politician__parliament_id__isnull=False)
         return qs
 
     def perform_create(self, serializer):
@@ -129,6 +133,8 @@ class PledgeViewSet(viewsets.ModelViewSet):
             qs = qs.filter(politician__province_id=p["province"])
         if p.get("term_year"):
             qs = qs.filter(politician__term_year=p["term_year"])
+        if p.get("parliament"):
+            qs = qs.filter(politician__parliament_id__isnull=False)
         by_cat = []
         for c in Category.objects.all():
             sub = qs.filter(category=c)

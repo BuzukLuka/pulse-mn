@@ -1,5 +1,5 @@
 "use client";
-import { api, ApiError, PledgeMap, type Pledge, type PledgeUpdate } from "@pulse/shared";
+import { api, ApiError, type Pledge, type PledgeUpdate } from "@pulse/shared";
 import { useState } from "react";
 
 /** Нэвтэрсэн иргэн амлалтын явцын мэдээг зураг, байршилтай оруулна. AI урьдчилан шалгаад админ баталгаажуулна. */
@@ -9,7 +9,7 @@ export default function PledgeUpdateForm({ pledge }: { pledge: Pledge }) {
   const [res, setRes] = useState<PledgeUpdate | null>(null); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   function locate() {
     navigator.geolocation?.getCurrentPosition((p) => setPos({ lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }),
-      () => setErr("Байршил авч чадсангүй — газрын зураг дээр дарж сонгоно уу."));
+      () => setErr("Байршил авч чадсангүй — байршилгүйгээр илгээж болно."));
   }
   async function send() {
     setBusy(true); setErr("");
@@ -38,11 +38,7 @@ export default function PledgeUpdateForm({ pledge }: { pledge: Pledge }) {
         <button className="btn ghost sm" type="button" onClick={locate}>📍 Миний байршил</button>
         {pos && <small className="muted">{pos.lat}, {pos.lng}</small>}
       </div>
-      <div style={{ marginTop: 8 }}>
-        <PledgeMap height={220} onPick={(lat, lng) => setPos({ lat, lng })} picked={pos}
-          points={pledge.lat != null && pledge.lng != null ? [{ id: pledge.id, lat: pledge.lat, lng: pledge.lng, title: pledge.location_name || "Амлалтын байршил", progress: pledge.progress }] : []} />
-        <small className="muted">Газрын зураг дээр дарж зургаа авсан газраа заана. Зураг давхардсан, байршлаас хол бол AI анхааруулна.</small>
-      </div>
+      <small className="muted">«Миний байршил» дарж зургаа авсан газраа тэмдэглэвэл шалгалтад тус болно. Давхардсан зургийг AI анхааруулна.</small>
       {err && <div className="alert error" style={{ marginTop: 8 }}>{err}</div>}
       <button className="btn sm" style={{ marginTop: 8 }} disabled={busy || text.trim().length < 10} onClick={send}>{busy ? "Илгээж байна…" : "Илгээх"}</button>
     </div>

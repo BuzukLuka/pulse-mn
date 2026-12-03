@@ -9,7 +9,7 @@ export const STATUS_TONE: Record<ContentStatus, string> = {
   published: "green", rejected: "red", hidden: "gray",
 };
 export const ROLE_LABEL: Record<Role, string> = {
-  journalist: "Сэтгүүлч", editor: "Редактор", newsroom: "Редакци / байгууллага",
+  journalist: "Сэтгүүлч", editor: "Редактор", newsroom: "Редакц (байгууллага)",
   citizen: "Иргэн", admin: "Администратор",
 };
 export const VERDICT_LABEL = { ok: "Хэвийн", needs_attention: "Анхаарах зүйлтэй", risky: "Эрсдэлтэй" } as const;

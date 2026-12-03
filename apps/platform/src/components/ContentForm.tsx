@@ -119,7 +119,7 @@ export default function ContentForm({ initial, onDone }: { initial?: Content; on
         <Field label="Гарчиг" error={errs.title}><input value={f.title} onChange={set("title")} /></Field>
         <Field label="Агуулга" error={errs.body}><textarea value={f.body} onChange={set("body")} /></Field>
         <div className="two">
-          <Field label="Контентын төрөл" error={errs.content_type}>
+          <Field label="Мэдээллийн төрөл" error={errs.content_type}>
             <select value={f.content_type} onChange={set("content_type")}>{CONTENT_TYPES.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select>
           </Field>
           <Field label="Үйл явдал болсон цаг" error={errs.event_time}><input type="time" value={f.event_time} onChange={set("event_time")} /></Field>

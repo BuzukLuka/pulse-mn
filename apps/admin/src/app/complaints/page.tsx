@@ -31,7 +31,7 @@ export default function AdminComplaints() {
       {sel && (
         <div className="modal-bg" onClick={() => setSel(null)}><div className="modal" onClick={(e) => e.stopPropagation()}>
           <h2 style={{ marginTop: 0 }}>Гомдол #{sel.id}</h2><p>{sel.text}</p>
-          {link(sel) && <p className="muted">Мэдээг <a href={`/content`}>Контент хяналт</a> хэсгээс нууж болно.</p>}
+          {link(sel) && <p className="muted">Мэдээг <a href={`/content`}>Мэдээний хяналт</a> хэсгээс нууж болно.</p>}
           {err && <Alert>{err}</Alert>}
           <div className="field"><span>Шийдвэрийн тайлбар (заавал, гомдол гаргагчид мэдэгдэнэ)</span><textarea value={res} onChange={(e) => setRes(e.target.value)} /></div>
           {sel.target_type === "content" && (

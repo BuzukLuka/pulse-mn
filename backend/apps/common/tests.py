@@ -830,3 +830,21 @@ class QueryCountTests(Base):
             with CaptureQueriesContext(connection) as q:
                 self.assertEqual(self.client.get(url).status_code, 200)
             self.assertLessEqual(len(q.captured_queries), limit, url)
+
+
+class PledgeParliamentFilterTests(Base):
+    def test_parliament_only_and_no_data_members(self):
+        from apps.pledges.models import Pledge, Politician
+        mp = Politician.objects.create(name="Б.Гишүүн", position="УИХ-ын гишүүн", term_year=2024, parliament_id=7,
+                                       constituency_number=3, constituency_name="Архангай", election_system="MAJORITARIAN")
+        Politician.objects.create(name="Туршилтын дарга", position="Аймгийн Засаг дарга", term_year=2024)
+        mp2 = Politician.objects.create(name="Ж.Гишүүн", position="УИХ-ын гишүүн", term_year=2024, parliament_id=8,
+                                        election_system="PROPORTIONAL")
+        Pledge.objects.create(politician=mp, text="Сургууль барина", category=Category.objects.first(), source="Мөрийн хөтөлбөр")
+        r = self.client.get("/api/v1/pledges/politicians/?parliament=1").data
+        self.assertEqual({p["name"] for p in r}, {"Б.Гишүүн", "Ж.Гишүүн"})
+        stats = {p["name"]: p["stats"]["total"] for p in r}
+        self.assertEqual((stats["Б.Гишүүн"], stats["Ж.Гишүүн"]), (1, 0))   # амлалтгүй гишүүн → «Мэдээлэл байхгүй»
+        self.assertEqual(len(self.client.get("/api/v1/pledges/?parliament=1").data), 1)
+        self.assertEqual(self.client.get("/api/v1/pledges/summary/?parliament=1").data["overall"]["total"], 1)
+        self.assertEqual(mp2.pledges.count(), 0)

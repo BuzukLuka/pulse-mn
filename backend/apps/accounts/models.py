@@ -6,7 +6,7 @@ from django.db import models
 class Role(models.TextChoices):
     JOURNALIST = "journalist", "Сэтгүүлч"
     EDITOR = "editor", "Редактор"
-    NEWSROOM = "newsroom", "Редакци / байгууллага"
+    NEWSROOM = "newsroom", "Редакц (байгууллага)"
     CITIZEN = "citizen", "Иргэн"
     ADMIN = "admin", "Администратор"
 

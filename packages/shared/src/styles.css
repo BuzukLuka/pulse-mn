@@ -460,10 +460,6 @@ a.card:hover .cover img{transform:scale(1.03)}
 .topics{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 
 /* ───────── Амлалт: газрын зураг, явц, хугацааны шугам ───────── */
-.pledge-map{width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--gray-bg)}
-.map-pin{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);
-  color:#fff;font:700 10px/22px var(--font-manrope,sans-serif);text-align:center;cursor:pointer}
-.maplibregl-popup-content{font:13px/1.45 var(--font-manrope,sans-serif);max-width:240px}
 .prog{height:8px;background:var(--gray-bg);border-radius:99px;overflow:hidden}
 .prog>span{display:block;height:100%;border-radius:99px}
 .tl{position:relative;height:34px;margin:6px 0 2px}

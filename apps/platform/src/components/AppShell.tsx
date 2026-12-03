@@ -30,19 +30,18 @@ const SECTIONS = L("/", "Мэдээ", [
 
 const BREAKING = L("/?fresh=24", "Шуурхай");
 
-const DATA = L("/stats", "Мэдээлэл", [
-  L("/stats", "Статистик"),
-  L("/pledges", "Амлалтын хяналт"),
-  L("/world", "Дэлхийд Монголын тухай"),
-]);
+const STATS = L("/stats", "Мэдээллийн самбар");
+const PLEDGES = L("/pledges", "Амлалтын хяналт");
+const WORLD = L("/world", "Дэлхийд Монгол");
 
 /** Хэрэглэгчийн үүргээс хамаарсан цэс */
 const NAV: Record<string, Item[]> = {
   guest: [
     SECTIONS,
     BREAKING,
-    L("/world", "Дэлхийд"),
-    DATA,
+    STATS,
+    PLEDGES,
+    WORLD,
     L("/journalists", "Сэтгүүлчид", [
       L("/journalists", "Сэтгүүлчид"),
       L("/newsrooms", "Редакцууд"),
@@ -52,42 +51,43 @@ const NAV: Record<string, Item[]> = {
   citizen: [
     SECTIONS,
     BREAKING,
-    L("/world", "Дэлхийд"),
-    DATA,
+    STATS,
+    PLEDGES,
     L("/me", "Миний хэсэг", [
       L("/me", "Самбар"),
-      L("/complaints", "Гомдол"),
+      L("/complaints", "Гомдол, санал"),
       L("/notifications", "Мэдэгдэл"),
       L("/profile", "Профайл"),
     ]),
   ],
 
   journalist: [
-    L("/journalist", "Миний контент"),
-    L("/journalist/new", "Шинэ контент"),
+    L("/journalist", "Миний мэдээ"),
+    L("/journalist/new", "Мэдээ байршуулах"),
     L("/newsrooms", "Редакцууд"),
-    L("/", "Мэдээ"),
+    L("/", "Нүүр"),
     L("/profile", "Профайл"),
   ],
 
   newsroom: [
     L("/newsroom", "Редакцын самбар"),
     L("/journalists", "Сэтгүүлчид"),
-    L("/", "Мэдээ"),
-    L("/world", "Дэлхийд"),
+    L("/", "Нүүр"),
+    WORLD,
     L("/profile", "Профайл"),
   ],
 
   editor: [
     L("/editor", "Шалгах жагсаалт"),
-    L("/", "Мэдээ"),
+    PLEDGES,
+    L("/", "Нүүр"),
     L("/profile", "Профайл"),
   ],
 
   admin: [
     L("/editor", "Шалгах жагсаалт"),
-    L("/", "Мэдээ"),
-    L("/complaints", "Гомдол"),
+    L("/", "Нүүр"),
+    L("/complaints", "Гомдол, санал"),
   ],
 };
 

@@ -13,7 +13,7 @@ export default function AdminStats() {
   useEffect(() => { load(); api<Category[]>("/catalog/categories/", { auth: false }).then(setCats); api<Option[]>("/catalog/provinces/", { auth: false }).then(setProvinces); }, [load]);
   return (
     <RequireRole roles={["admin"]}>
-      <h1>Эх сурвалж, статистик</h1>
+      <h1>Эх сурвалж, өгөгдлийн удирдлага</h1>
       {msg && <Alert tone="ok">{msg}</Alert>}
       <Tabs value={tab} onChange={setTab} tabs={[["sources", "Эх сурвалж"], ["inds", "Үзүүлэлт, утга"]]} />
       {tab === "sources" && <Sources sources={sources} reload={load} say={setMsg} />}

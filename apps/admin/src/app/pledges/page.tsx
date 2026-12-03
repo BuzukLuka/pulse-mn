@@ -1,5 +1,5 @@
 "use client";
-import { Alert, api, ApiError, Field, fmtDate, PledgeBadge, PledgeMap, PLEDGE_LABEL, Progress, RequireRole, Tabs, type Category as Cat, type Option, type Pledge, type PledgeStatus, type PledgeUpdate, type Politician } from "@pulse/shared";
+import { Alert, api, ApiError, Field, fmtDate, PledgeBadge, PLEDGE_LABEL, Progress, RequireRole, Tabs, type Category as Cat, type Option, type Pledge, type PledgeStatus, type PledgeUpdate, type Politician } from "@pulse/shared";
 import { useCallback, useEffect, useState } from "react";
 
 export default function AdminPledges() {
@@ -22,11 +22,11 @@ export default function AdminPledges() {
       {tab === "pledges" && (
         <div className="table-wrap"><table><thead><tr><th>Албан тушаалтан</th><th>Амлалт</th><th>Төлөв</th><th>Явц / хугацаа</th><th>Нотолгоо</th><th /></tr></thead><tbody>
           {pledges.map((p) => <tr key={p.id}><td>{p.politician_name}</td><td>{p.text}<div className="muted">{p.category_name}</div></td><td><PledgeBadge status={p.status} /></td>
-            <td style={{ minWidth: 140 }}><Progress value={p.progress} /><small className="muted">{p.progress}% · {p.deadline ? `⏳ ${p.deadline}` : "хугацаагүй"}{p.lat != null ? " · 📍" : ""}</small></td><td>{p.evidence_count}</td>
+            <td style={{ minWidth: 140 }}><Progress value={p.progress} /><small className="muted">{p.progress}% · {p.deadline ? `⏳ ${p.deadline}` : "хугацаагүй"}</small></td><td>{p.evidence_count}</td>
             <td><div className="row" style={{ gap: 6 }}><button className="btn sm" onClick={() => setPlan(p)}>Явц, хугацаа</button><button className="btn secondary sm" onClick={() => setSel(p)}>Төлөв</button></div></td></tr>)}</tbody></table></div>
       )}
       {tab === "queue" && <UpdateQueue onChange={load} />}
-      {plan && <PlanModal pledge={plan} onClose={() => setPlan(null)} onSaved={() => { setPlan(null); setMsg("Явц, хугацаа, байршил хадгалагдлаа."); load(); }} />}
+      {plan && <PlanModal pledge={plan} onClose={() => setPlan(null)} onSaved={() => { setPlan(null); setMsg("Явц, хугацаа хадгалагдлаа."); load(); }} />}
       {tab === "new" && <NewPledge pols={pols} cats={cats} onDone={() => { setMsg("Амлалт нэмэгдлээ."); setTab("pledges"); load(); }} />}
       {tab === "pol" && <NewPolitician provinces={provinces} onDone={() => { setMsg("Албан тушаалтан нэмэгдлээ."); setTab("new"); load(); }} />}
       {sel && <StatusModal pledge={sel} onClose={() => setSel(null)} onSaved={() => { setSel(null); setMsg("Төлөв хадгалагдлаа, түүхэд бүртгэгдлээ."); load(); }} />}
@@ -101,19 +101,18 @@ function StatusModal({ pledge, onClose, onSaved }: { pledge: Pledge; onClose: ()
   );
 }
 
-/** Admin: хэрэгжих хугацаа, явцын хувь, газрын зураг дээрх байршил; урьдчилан баталгаажсан барилгын зураг. */
+/** Admin: хэрэгжих хугацаа, явцын хувь, байршлын нэр; урьдчилан баталгаажсан барилгын зураг. */
 function PlanModal({ pledge, onClose, onSaved }: { pledge: Pledge; onClose: () => void; onSaved: () => void }) {
   const [deadline, setDeadline] = useState(pledge.deadline ?? ""); const [progress, setProgress] = useState(pledge.progress);
-  const [loc, setLoc] = useState(pledge.location_name); const [pos, setPos] = useState(pledge.lat != null && pledge.lng != null ? { lat: pledge.lat, lng: pledge.lng } : null);
+  const [loc, setLoc] = useState(pledge.location_name);
   const [photo, setPhoto] = useState<File | null>(null); const [note, setNote] = useState(""); const [err, setErr] = useState(""); const [busy, setBusy] = useState(false);
   async function save() {
     setErr(""); setBusy(true);
     try {
-      await api(`/pledges/${pledge.id}/`, { method: "PATCH", body: { deadline: deadline || null, progress, location_name: loc, lat: pos?.lat ?? null, lng: pos?.lng ?? null } });
+      await api(`/pledges/${pledge.id}/`, { method: "PATCH", body: { deadline: deadline || null, progress, location_name: loc } });
       if (photo) {  // урьдчилан баталгаажсан зураг: оруулаад шууд баталгаажуулна (AI шалгалтын тэмдэглэлтэй)
         const fd = new FormData(); fd.append("text", note.trim().length >= 10 ? note : `Pulse.mn баталгаажуулсан зураг: ${pledge.text.slice(0, 120)}`);
         fd.append("photo", photo); fd.append("progress", String(progress));
-        if (pos) { fd.append("lat", String(pos.lat)); fd.append("lng", String(pos.lng)); }
         const u = await api<PledgeUpdate>(`/pledges/${pledge.id}/updates/`, { method: "POST", body: fd });
         await api(`/admin/pledge-updates/${u.id}/review/`, { method: "POST", body: { approve: true, note: "Pulse.mn урьдчилан баталгаажуулсан", progress } });
       }
@@ -123,15 +122,13 @@ function PlanModal({ pledge, onClose, onSaved }: { pledge: Pledge; onClose: () =
   }
   return (
     <div className="modal-bg" onClick={onClose}><div className="modal" style={{ maxWidth: 760 }} onClick={(e) => e.stopPropagation()}>
-      <h2 style={{ marginTop: 0 }}>Явц, хугацаа, байршил</h2><p className="muted">{pledge.politician_name} — {pledge.text}</p>
+      <h2 style={{ marginTop: 0 }}>Явц ба хугацаа</h2><p className="muted">{pledge.politician_name} — {pledge.text}</p>
       {err && <Alert>{err}</Alert>}
       <div className="two">
         <Field label="Хэрэгжих эцсийн хугацаа"><input type="date" value={deadline} onChange={(e) => setDeadline(e.target.value)} /></Field>
         <Field label={`Явц: ${progress}%`}><input type="range" min={0} max={100} step={5} value={progress} onChange={(e) => setProgress(Number(e.target.value))} /></Field>
       </div>
       <Field label="Байршлын нэр"><input value={loc} placeholder="Жишээ: Хан-Уул дүүрэг, 15-р хороо" onChange={(e) => setLoc(e.target.value)} /></Field>
-      <PledgeMap height={280} points={[]} picked={pos} onPick={(lat, lng) => setPos({ lat, lng })} />
-      <small className="muted">Газрын зураг дээр дарж байршлыг заана{pos ? ` · ${pos.lat}, ${pos.lng}` : ""}.</small>
       <h3>Урьдчилан баталгаажсан зураг (заавал биш)</h3>
       <div className="two"><Field label="Зураг"><input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setPhoto(e.target.files?.[0] ?? null)} /></Field>
         <Field label="Тайлбар"><input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Жишээ: барилгын ажил 40% — 2026.10.01" /></Field></div>

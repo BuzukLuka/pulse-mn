@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 type Series = { indicator: Indicator; series: { year: number; value: number }[] };
 type Cmp = { indicator: Indicator; rows: { province: string; year: number; value: number }[] };
 
-/** Статистикийн самбар: албан ёсны үзүүлэлт, динамик, аймгуудын харьцуулалт. */
+/** Мэдээллийн самбар: албан ёсны үзүүлэлт, динамик, аймгуудын харьцуулалт. */
 export default function Stats() {
   const [tab, setTab] = useState("overview");
   const [provinces, setProvinces] = useState<Option[]>([]); const [cats, setCats] = useState<Category[]>([]);
@@ -32,7 +32,7 @@ export default function Stats() {
   const max = Math.max(1, ...(cmp?.rows.map((r) => r.value) ?? [1]));
   return (
     <>
-      <h1>Статистикийн самбар</h1>
+      <h1>Мэдээллийн самбар</h1>
       <p className="muted">Зөвхөн албан ёсны эх сурвалжаас бүртгэсэн үзүүлэлт. Мэдээн дэх тоог энэ өгөгдлөөр автоматаар тулгадаг.</p>
       <div className="card row">
         <select value={province} onChange={(e) => setProvince(e.target.value)}><option value="">Улсын дүн</option>{provinces.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>

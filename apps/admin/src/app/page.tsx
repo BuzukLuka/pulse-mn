@@ -19,20 +19,20 @@ export default function Dashboard() {
         <>
           <div className="kpis">
             <div className="card kpi-card"><div className="ico">👥</div><div className="muted">Нийт хэрэглэгч</div><div className="stat">{s.users_total}</div></div>
-            <div className="card kpi-card"><div className="ico">📰</div><div className="muted">Нийт контент</div><div className="stat">{s.content_total}</div></div>
+            <div className="card kpi-card"><div className="ico">📰</div><div className="muted">Нийт мэдээ</div><div className="stat">{s.content_total}</div></div>
             <div className="card kpi-card"><div className="ico">⏳</div><div className="muted">Шалгалт хүлээж буй</div><div className="stat">{s.content_by_status.under_review ?? 0}</div></div>
             <div className="card kpi-card"><div className="ico">✅</div><div className="muted">Нийтлэгдсэн</div><div className="stat">{s.content_by_status.published ?? 0}</div></div>
           </div>
           <div className="two" style={{ marginTop: 8 }}>
             <div className="card">
-              <h3>Контент төлвөөр</h3>
+              <h3>Мэдээ төлвөөр</h3>
               {Object.entries(s.content_by_status).map(([k, v]) => (
                 <div key={k} style={{ marginTop: 14 }}>
                   <div className="row spread"><span className={`badge ${STATUS_TONE[k as ContentStatus] ?? "gray"}`}>{STATUS_LABEL[k as ContentStatus] ?? k}</span><b>{v}</b></div>
                   <div className="meter"><i style={{ width: `${pct(v, s.content_total)}%` }} /></div>
                 </div>
               ))}
-              {Object.keys(s.content_by_status).length === 0 && <p className="muted">Контент алга.</p>}
+              {Object.keys(s.content_by_status).length === 0 && <p className="muted">Мэдээ алга.</p>}
             </div>
             <div className="card">
               <h3>Хэрэглэгч үүргээр</h3>
