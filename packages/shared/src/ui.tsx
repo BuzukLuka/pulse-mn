@@ -91,7 +91,11 @@ const MenuButton = ({ open, onClick }: { open: boolean; onClick: () => void }) =
 function Dateline() {
   const [s, setS] = useState("");
   useEffect(() => {
-    setS(new Intl.DateTimeFormat("mn-MN", { timeZone: "Asia/Ulaanbaatar", weekday: "long", year: "numeric", month: "long", day: "numeric" }).format(new Date()));
+    // Хөтөч Монгол locale дэмждэггүй тул гараар: «2026 оны 12-р сарын 3, Пүрэв гараг»
+    const o = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Ulaanbaatar", year: "numeric", month: "numeric", day: "numeric", weekday: "short" })
+      .formatToParts(new Date()).map((x) => [x.type, x.value]));
+    const W: Record<string, string> = { Mon: "Даваа", Tue: "Мягмар", Wed: "Лхагва", Thu: "Пүрэв", Fri: "Баасан", Sat: "Бямба", Sun: "Ням" };
+    setS(`${o.year} оны ${o.month}-р сарын ${o.day}, ${W[o.weekday] ?? ""} гараг`);
   }, []);
   return <span className="mast-date">{s}</span>;
 }
