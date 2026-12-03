@@ -1,6 +1,6 @@
 "use client";
 
-import { api, initials, Shell, useAuth } from "@pulse/shared";
+import { api, initials, Shell, useAuth, type Content, type Paginated } from "@pulse/shared";
 import { useEffect, useState, type ReactNode } from "react";
 
 type Item = {
@@ -98,6 +98,12 @@ export default function AppShell({
 }) {
   const { user, logout } = useAuth();
   const [unread, setUnread] = useState(0);
+  const [trending, setTrending] = useState<Content[]>([]);
+
+  // «Онцлох»: сүүлд нийтлэгдсэн мэдээний гарчгууд (толгойн доорх мөр)
+  useEffect(() => {
+    api<Paginated<Content>>("/news/?page=1", { auth: false }).then((d) => setTrending(d.results.slice(0, 5))).catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!user) {
@@ -117,6 +123,12 @@ export default function AppShell({
   return (
     <Shell
       nav={nav}
+      sub={trending.length ? (
+        <>
+          <b>Онцлох</b>
+          {trending.map((c) => <a key={c.id} href={`/news/${c.id}`}>{c.title.length > 42 ? c.title.slice(0, 42) + "…" : c.title}</a>)}
+        </>
+      ) : undefined}
       right={
         user ? (
           <>

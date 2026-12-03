@@ -9,7 +9,11 @@ if (-not $r.OpenFile($feap)) { throw "Нээж чадсангүй: $($r.GetLastE
 $proj = $r.GetProjectInterface()
 
 function NewPkg($parent, $name) {
-  foreach ($p in $parent.Packages) { if ($p.Name -eq $name) { [void]$parent.Packages.DeleteAt([int]$p.PackageID, $false) } }
+  # Ижил дугаартай (04–08) хуучин багцыг индексээр устгана
+  $prefix = $name.Substring(0, 3)
+  for ($i = $parent.Packages.Count - 1; $i -ge 0; $i--) {
+    if ($parent.Packages.GetAt($i).Name.StartsWith($prefix)) { [void]$parent.Packages.DeleteAt($i, $false) }
+  }
   [void]$parent.Packages.Refresh()
   $p = $parent.Packages.AddNew($name, "Package"); [void]$p.Update(); [void]$parent.Packages.Refresh(); return $p
 }
@@ -40,18 +44,18 @@ foreach ($p in $r.Models.GetAt(0).Packages) { if ($p.Name -eq "Pulse.mn") { $roo
 if (-not $root) { throw "Pulse.mn багц олдсонгүй" }
 
 # ---------- 08 Requirements ----------
-$req = NewPkg $root "08 Requirements (шаардлага v2)"
+$req = NewPkg $root "08 Requirements (шаардлага v3 — FR, NFR, LR)"
 $reqEl = @{}
 $prio = @{ "Өндөр" = "High"; "Дунд" = "Medium"; "Бага" = "Low" }
 foreach ($q in $m.requirements) {
-  $e = NewEl $req ("R{0:D2} {1}" -f $q.no, $q.name) "Requirement" $q.type ("{0}`r`nФункц: {1}`r`nОролцогч: {2}`r`nХэрэгжилт: {3}" -f $q.detail, $q.function, $q.actor, $q.impl)
+  $e = NewEl $req ($q.name) "Requirement" $q.type ("{0}`r`nФункц: {1}`r`nОролцогч: {2}`r`nХэрэгжилт: {3}" -f $q.detail, $q.function, $q.actor, $q.impl)
   $e.Status = $q.status; $e.Priority = $prio[$q.priority]; [void]$e.Update()
   $reqEl[[int]$q.no] = $e
 }
 NewDiagram $req "Шаардлага (хэрэгжилтийн төлөвтэй)" "Custom" ($reqEl.Values) | Out-Null
 
 # ---------- 04 Use Case v2 ----------
-$uc = NewPkg $root "04 Use Case (v2 — хэрэгжсэн)"
+$uc = NewPkg $root "04 Use Case (v3 — хэрэгжсэн)"
 $act = @{}
 foreach ($a in $m.actors.PSObject.Properties) { $act[$a.Name] = NewEl $uc $a.Name "Actor" "" $a.Value }
 $ucEls = @()
@@ -64,7 +68,7 @@ foreach ($u in $m.use_cases) {
 NewDiagram $uc "Pulse.mn v2 — Use Case" "Use Case" (@($act.Values) + $ucEls) | Out-Null
 
 # ---------- 05 Activity v2 ----------
-$ac = NewPkg $root "05 Activity (v2)"
+$ac = NewPkg $root "05 Activity (v3)"
 foreach ($kv in $m.activities.PSObject.Properties) {
   $p = NewPkg $ac $kv.Name
   $steps = @($kv.Value)

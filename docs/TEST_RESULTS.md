@@ -1,9 +1,9 @@
 # Pulse.mn — Тестийн үр дүнгийн тайлан
 
-- **Огноо:** 2026.11.19 16:33 (Улаанбаатар)
+- **Огноо:** 2026.12.03 14:47 (Улаанбаатар)
 - **Орчин:** Django 5.1.15 · Python 3.12.10 · SQLite (тестийн DB)
-- **Нийт:** 83 тест · 145.357 сек · **OK**
-- **Тэнцсэн:** 83 · **Унасан:** 0
+- **Нийт:** 84 тест · 166.273 сек · **OK**
+- **Тэнцсэн:** 84 · **Унасан:** 0
 
 Дахин үүсгэх: `cd backend && python manage.py test apps -v 2 > ../docs/testlog.txt 2>&1 && cd .. && python docs/make_test_results.py docs/testlog.txt`
 
@@ -31,6 +31,7 @@
 | `common` · NewsroomStaffEditorTests | 4 | 4 | ✅ |
 | `common` · PaymentTests | 8 | 8 | ✅ |
 | `common` · PermissionMatrixTests | 2 | 2 | ✅ |
+| `common` · PledgeParliamentFilterTests | 1 | 1 | ✅ |
 | `common` · PledgeProgressTests | 4 | 4 | ✅ |
 | `common` · QueryCountTests | 1 | 1 | ✅ |
 | `common` · RegistrationConsentTests | 6 | 6 | ✅ |
@@ -146,87 +147,93 @@ _Endpoint бүрт аль persona хандах ёстойг шалгана (401/
 | TC-042 | `test_matrix` | matrix | ✅ Тэнцсэн |
 | TC-043 | `test_visibility_of_content_by_persona` | visibility of content by persona | ✅ Тэнцсэн |
 
+## PledgeParliamentFilterTests — `apps.common.tests`
+
+| # | Test case | Тайлбар | Үр дүн |
+|---:|---|---|---|
+| TC-044 | `test_parliament_only_and_no_data_members` | parliament only and no data members | ✅ Тэнцсэн |
+
 ## PledgeProgressTests — `apps.common.tests`
 
 | # | Test case | Тайлбар | Үр дүн |
 |---:|---|---|---|
-| TC-044 | `test_admin_sets_deadline_progress_location` | admin sets deadline progress location | ✅ Тэнцсэн |
-| TC-045 | `test_citizen_update_ai_check_and_verify` | citizen update ai check and verify | ✅ Тэнцсэн |
-| TC-046 | `test_constituency_filter_and_list` | constituency filter and list | ✅ Тэнцсэн |
-| TC-047 | `test_import_parliament` | import parliament | ✅ Тэнцсэн |
+| TC-045 | `test_admin_sets_deadline_progress_location` | admin sets deadline progress location | ✅ Тэнцсэн |
+| TC-046 | `test_citizen_update_ai_check_and_verify` | citizen update ai check and verify | ✅ Тэнцсэн |
+| TC-047 | `test_constituency_filter_and_list` | constituency filter and list | ✅ Тэнцсэн |
+| TC-048 | `test_import_parliament` | import parliament | ✅ Тэнцсэн |
 
 ## QueryCountTests — `apps.common.tests`
 
 | # | Test case | Тайлбар | Үр дүн |
 |---:|---|---|---|
-| TC-048 | `test_list_endpoints_constant_queries` | list endpoints constant queries | ✅ Тэнцсэн |
+| TC-049 | `test_list_endpoints_constant_queries` | list endpoints constant queries | ✅ Тэнцсэн |
 
 ## RegistrationConsentTests — `apps.common.tests`
 
 | # | Test case | Тайлбар | Үр дүн |
 |---:|---|---|---|
-| TC-049 | `test_admin_and_editor_roles_cannot_self_register` | admin and editor roles cannot self register | ✅ Тэнцсэн |
-| TC-050 | `test_citizen_registers_with_consent_timestamps` | citizen registers with consent timestamps | ✅ Тэнцсэн |
-| TC-051 | `test_journalist_must_accept_code_of_ethics` | journalist must accept code of ethics | ✅ Тэнцсэн |
-| TC-052 | `test_newsroom_needs_legal_entity_details` | newsroom needs legal entity details | ✅ Тэнцсэн |
-| TC-053 | `test_terms_and_privacy_required_for_everyone` | terms and privacy required for everyone | ✅ Тэнцсэн |
-| TC-054 | `test_verification_prerequisites_per_persona` | verification prerequisites per persona | ✅ Тэнцсэн |
+| TC-050 | `test_admin_and_editor_roles_cannot_self_register` | admin and editor roles cannot self register | ✅ Тэнцсэн |
+| TC-051 | `test_citizen_registers_with_consent_timestamps` | citizen registers with consent timestamps | ✅ Тэнцсэн |
+| TC-052 | `test_journalist_must_accept_code_of_ethics` | journalist must accept code of ethics | ✅ Тэнцсэн |
+| TC-053 | `test_newsroom_needs_legal_entity_details` | newsroom needs legal entity details | ✅ Тэнцсэн |
+| TC-054 | `test_terms_and_privacy_required_for_everyone` | terms and privacy required for everyone | ✅ Тэнцсэн |
+| TC-055 | `test_verification_prerequisites_per_persona` | verification prerequisites per persona | ✅ Тэнцсэн |
 
 ## ViewsAndBulkTests — `apps.common.tests`
 
 | # | Test case | Тайлбар | Үр дүн |
 |---:|---|---|---|
-| TC-055 | `test_notifications_read_many` | notifications read many | ✅ Тэнцсэн |
-| TC-056 | `test_views_counted_except_author` | views counted except author | ✅ Тэнцсэн |
+| TC-056 | `test_notifications_read_many` | notifications read many | ✅ Тэнцсэн |
+| TC-057 | `test_views_counted_except_author` | views counted except author | ✅ Тэнцсэн |
 
 ## WorldNewsTests — `apps.common.tests`
 
 | # | Test case | Тайлбар | Үр дүн |
 |---:|---|---|---|
-| TC-057 | `test_failing_source_does_not_break_others` | failing source does not break others | ✅ Тэнцсэн |
-| TC-058 | `test_fill_images_once` | fill images once | ✅ Тэнцсэн |
-| TC-059 | `test_gemini_enrichment_used_when_configured` | gemini enrichment used when configured | ✅ Тэнцсэн |
-| TC-060 | `test_nso_api_disabled_without_permission` | nso api disabled without permission | ✅ Тэнцсэн |
-| TC-061 | `test_og_image_respects_robots_and_parses_meta` | og image respects robots and parses meta | ✅ Тэнцсэн |
-| TC-062 | `test_parse_rss_strips_html_and_skips_bad_items` | parse rss strips html and skips bad items | ✅ Тэнцсэн |
-| TC-063 | `test_public_list_and_refresh_permissions` | public list and refresh permissions | ✅ Тэнцсэн |
-| TC-064 | `test_refresh_stores_only_relevant_and_respects_staleness` | refresh stores only relevant and respects staleness | ✅ Тэнцсэн |
-| TC-065 | `test_rss_image_sources` | rss image sources | ✅ Тэнцсэн |
-| TC-066 | `test_rules_relevance_category_and_language` | rules relevance category and language | ✅ Тэнцсэн |
+| TC-058 | `test_failing_source_does_not_break_others` | failing source does not break others | ✅ Тэнцсэн |
+| TC-059 | `test_fill_images_once` | fill images once | ✅ Тэнцсэн |
+| TC-060 | `test_gemini_enrichment_used_when_configured` | gemini enrichment used when configured | ✅ Тэнцсэн |
+| TC-061 | `test_nso_api_disabled_without_permission` | nso api disabled without permission | ✅ Тэнцсэн |
+| TC-062 | `test_og_image_respects_robots_and_parses_meta` | og image respects robots and parses meta | ✅ Тэнцсэн |
+| TC-063 | `test_parse_rss_strips_html_and_skips_bad_items` | parse rss strips html and skips bad items | ✅ Тэнцсэн |
+| TC-064 | `test_public_list_and_refresh_permissions` | public list and refresh permissions | ✅ Тэнцсэн |
+| TC-065 | `test_refresh_stores_only_relevant_and_respects_staleness` | refresh stores only relevant and respects staleness | ✅ Тэнцсэн |
+| TC-066 | `test_rss_image_sources` | rss image sources | ✅ Тэнцсэн |
+| TC-067 | `test_rules_relevance_category_and_language` | rules relevance category and language | ✅ Тэнцсэн |
 
 ## AdminTests — `apps.content.tests`
 
 | # | Test case | Тайлбар | Үр дүн |
 |---:|---|---|---|
-| TC-067 | `test_deactivated_user_cannot_login_and_sessions_revoked` | deactivated user cannot login and sessions revoked | ✅ Тэнцсэн |
-| TC-068 | `test_last_admin_protected_409` | last admin protected 409 | ✅ Тэнцсэн |
-| TC-069 | `test_non_admin_forbidden` | non admin forbidden | ✅ Тэнцсэн |
-| TC-070 | `test_register_cannot_pick_admin_role` | register cannot pick admin role | ✅ Тэнцсэн |
-| TC-071 | `test_uc03_access_change` | uc03 access change | ✅ Тэнцсэн |
+| TC-068 | `test_deactivated_user_cannot_login_and_sessions_revoked` | deactivated user cannot login and sessions revoked | ✅ Тэнцсэн |
+| TC-069 | `test_last_admin_protected_409` | last admin protected 409 | ✅ Тэнцсэн |
+| TC-070 | `test_non_admin_forbidden` | non admin forbidden | ✅ Тэнцсэн |
+| TC-071 | `test_register_cannot_pick_admin_role` | register cannot pick admin role | ✅ Тэнцсэн |
+| TC-072 | `test_uc03_access_change` | uc03 access change | ✅ Тэнцсэн |
 
 ## WorkflowTests — `apps.content.tests`
 
 | # | Test case | Тайлбар | Үр дүн |
 |---:|---|---|---|
-| TC-072 | `test_ai_fallback_rules` | ai fallback rules | ✅ Тэнцсэн |
-| TC-073 | `test_media_upload_and_duplicate_detection` | media upload and duplicate detection | ✅ Тэнцсэн |
-| TC-074 | `test_uc01_validation_400_then_submit` | uc01 validation 400 then submit | ✅ Тэнцсэн |
-| TC-075 | `test_uc02_decide_rules` | uc02 decide rules | ✅ Тэнцсэн |
+| TC-073 | `test_ai_fallback_rules` | ai fallback rules | ✅ Тэнцсэн |
+| TC-074 | `test_media_upload_and_duplicate_detection` | media upload and duplicate detection | ✅ Тэнцсэн |
+| TC-075 | `test_uc01_validation_400_then_submit` | uc01 validation 400 then submit | ✅ Тэнцсэн |
+| TC-076 | `test_uc02_decide_rules` | uc02 decide rules | ✅ Тэнцсэн |
 
 ## NewsroomFlowTests — `apps.newsroom.tests`
 
 | # | Test case | Тайлбар | Үр дүн |
 |---:|---|---|---|
-| TC-076 | `test_demo_purchase_and_ratings` | demo purchase and ratings | ✅ Тэнцсэн |
-| TC-077 | `test_membership_newsroom_notified_and_sees_content` | membership newsroom notified and sees content | ✅ Тэнцсэн |
-| TC-078 | `test_submit_to_newsroom_without_membership_and_send_later` | submit to newsroom without membership and send later | ✅ Тэнцсэн |
-| TC-079 | `test_unverified_cannot_submit_until_admin_verifies` | unverified cannot submit until admin verifies | ✅ Тэнцсэн |
+| TC-077 | `test_demo_purchase_and_ratings` | demo purchase and ratings | ✅ Тэнцсэн |
+| TC-078 | `test_membership_newsroom_notified_and_sees_content` | membership newsroom notified and sees content | ✅ Тэнцсэн |
+| TC-079 | `test_submit_to_newsroom_without_membership_and_send_later` | submit to newsroom without membership and send later | ✅ Тэнцсэн |
+| TC-080 | `test_unverified_cannot_submit_until_admin_verifies` | unverified cannot submit until admin verifies | ✅ Тэнцсэн |
 
 ## PledgeStatsComplaintTests — `apps.pledges.tests`
 
 | # | Test case | Тайлбар | Үр дүн |
 |---:|---|---|---|
-| TC-080 | `test_complaint_flow` | complaint flow | ✅ Тэнцсэн |
-| TC-081 | `test_percent_excludes_insufficient` | percent excludes insufficient | ✅ Тэнцсэн |
-| TC-082 | `test_public_stats_and_backup_admin_only` | public stats and backup admin only | ✅ Тэнцсэн |
-| TC-083 | `test_status_change_needs_reason_and_evidence` | status change needs reason and evidence | ✅ Тэнцсэн |
+| TC-081 | `test_complaint_flow` | complaint flow | ✅ Тэнцсэн |
+| TC-082 | `test_percent_excludes_insufficient` | percent excludes insufficient | ✅ Тэнцсэн |
+| TC-083 | `test_public_stats_and_backup_admin_only` | public stats and backup admin only | ✅ Тэнцсэн |
+| TC-084 | `test_status_change_needs_reason_and_evidence` | status change needs reason and evidence | ✅ Тэнцсэн |

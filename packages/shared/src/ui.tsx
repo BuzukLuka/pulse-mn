@@ -87,8 +87,17 @@ function useActive(nav: NavItem[]) {
 const MenuButton = ({ open, onClick }: { open: boolean; onClick: () => void }) =>
   <button className="menu-btn" aria-label={open ? "Цэс хаах" : "Цэс нээх"} aria-expanded={open} onClick={onClick}><span /></button>;
 
-export function Shell({ brand, nav, right, children, variant = "site", footer = true }:
-  { brand?: string; nav: NavItem[]; right?: ReactNode; children: ReactNode; variant?: "site" | "app"; footer?: boolean }) {
+/** Өнөөдрийн огноо (Улаанбаатарын цагаар), сонины толгойд. */
+function Dateline() {
+  const [s, setS] = useState("");
+  useEffect(() => {
+    setS(new Intl.DateTimeFormat("mn-MN", { timeZone: "Asia/Ulaanbaatar", weekday: "long", year: "numeric", month: "long", day: "numeric" }).format(new Date()));
+  }, []);
+  return <span className="mast-date">{s}</span>;
+}
+
+export function Shell({ brand, nav, right, children, variant = "site", footer = true, sub }:
+  { brand?: string; nav: NavItem[]; right?: ReactNode; children: ReactNode; variant?: "site" | "app"; footer?: boolean; sub?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const active = useActive(nav);
   const links = nav.map((n) => n.children?.length ? (
@@ -116,11 +125,15 @@ export function Shell({ brand, nav, right, children, variant = "site", footer = 
   }
   return (
     <>
-      <header className={`topbar ${open ? "open" : ""}`}>
-        <Logo tag={brand} />
-        <MenuButton open={open} onClick={() => setOpen(!open)} />
-        <nav>{links}</nav>
-        <div className="right">{right}</div>
+      <header className={`mast ${open ? "open" : ""}`}>
+        <div className="mast-util">
+          <div className="row" style={{ gap: 10 }}><MenuButton open={open} onClick={() => setOpen(!open)} /><Dateline /></div>
+          <div className="right">{right}</div>
+        </div>
+        <a href="/" className="mast-title" aria-label="Pulse.mn нүүр">Pulse.mn</a>
+        <div className="mast-tag">Баримтад суурилсан орон нутгийн мэдээ</div>
+        <nav className="mast-nav">{links}</nav>
+        {sub && <div className="mast-sub">{sub}</div>}
       </header>
       <main className="container">{children}</main>
       {footer && <footer className="footer">
@@ -129,7 +142,7 @@ export function Shell({ brand, nav, right, children, variant = "site", footer = 
             <Logo />
             <p style={{ marginTop: 10 }}>Шалгагдсан орон нутгийн мэдээ.</p>
           </div>
-          <div><h4>Үзэх</h4><a href="/">Мэдээ</a><a href="/stats">Статистик</a><a href="/pledges">Амлалтын хяналт</a><a href="/journalists">Сэтгүүлчид</a></div>
+          <div><h4>Үзэх</h4><a href="/">Мэдээ</a><a href="/stats">Мэдээллийн самбар</a><a href="/pledges">Амлалтын хяналт</a><a href="/journalists">Сэтгүүлчид</a></div>
           <div><h4>Оролцох</h4><a href="/register">Сэтгүүлчээр бүртгүүлэх</a><a href="/login">Нэвтрэх</a><a href="/complaints">Гомдол, санал</a></div>
           <div><h4>Эрх зүй</h4><a href="/legal/terms">Үйлчилгээний нөхцөл</a><a href="/legal/privacy">Хувийн мэдээлэл</a>
             <a href="/legal/ethics">Ёс зүйн дүрэм</a><a href="/legal">Бүх баримт бичиг</a></div>

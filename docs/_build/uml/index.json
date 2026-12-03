@@ -7,7 +7,7 @@
    1506,
    1960
   ],
-  "mermaid": "flowchart LR\n  classDef actor fill:#fff,stroke:#0c2430,stroke-width:2px,color:#0c2430,font-weight:bold\n  classDef uc fill:#e2f0f2,stroke:#0f6f7c,color:#0c2430\n  classDef ext fill:#eeebfa,stroke:#5b4bb7,color:#0c2430\n  A0([\"Сэтгүүлч\"]):::actor\n  subgraph S[Pulse.mn]\n    direction TB\n    U0(\"Бүртгүүлэх, нэвтрэх — нөхцөл, ёс зүй зөвшөөрөх\"):::uc\n    U1(\"Профайл, туршлага, портфолио, гол сэдэв\"):::uc\n    U2(\"Баталгаажуулалт хүсэх\"):::uc\n    U3(\"Контент байршуулах, медиа хавсаргах\"):::uc\n    U4(\"Урьдчилан шалгах, хууль ёсны мэдэгдэл\"):::uc\n    U5(\"Шалгалтад илгээх — бүгдийг сонгож олноор\"):::uc\n    U6(\"Төлвийн түүх, редакторын тайлбар харах\"):::uc\n    U7(\"Редакцад нэгдэх / гарах\"):::uc\n    U8(\"Топ мэдээ болгох хүсэлт\"):::uc\n    U9(\"Хандалт, борлуулалт (ДЕМО) харах\"):::uc\n    U10(\"Мэдэгдэл — бүгдийг сонгох\"):::uc\n  end\n  X0[\"AI: Gemini / дүрэм\"]:::ext\n  A0 --- U0\n  A0 --- U1\n  A0 --- U2\n  A0 --- U3\n  U3 -.-> X0\n  A0 --- U4\n  U4 -.-> X0\n  A0 --- U5\n  A0 --- U6\n  A0 --- U7\n  A0 --- U8\n  A0 --- U9\n  A0 --- U10"
+  "mermaid": "flowchart LR\n  classDef actor fill:#fff,stroke:#0c2430,stroke-width:2px,color:#0c2430,font-weight:bold\n  classDef uc fill:#e2f0f2,stroke:#0f6f7c,color:#0c2430\n  classDef ext fill:#eeebfa,stroke:#5b4bb7,color:#0c2430\n  A0([\"Сэтгүүлч\"]):::actor\n  subgraph S[Pulse.mn]\n    direction TB\n    U0(\"Бүртгүүлэх, нэвтрэх — нөхцөл, ёс зүй зөвшөөрөх\"):::uc\n    U1(\"Профайл, туршлага, портфолио, гол сэдэв\"):::uc\n    U2(\"Баталгаажуулалт хүсэх\"):::uc\n    U3(\"Мэдээ байршуулах, медиа хавсаргах\"):::uc\n    U4(\"Урьдчилан шалгах, хууль ёсны мэдэгдэл\"):::uc\n    U5(\"Шалгалтад илгээх — бүгдийг сонгож олноор\"):::uc\n    U6(\"Төлвийн түүх, редакторын тайлбар харах\"):::uc\n    U7(\"Редакцад нэгдэх / гарах\"):::uc\n    U8(\"Топ мэдээ болгох хүсэлт\"):::uc\n    U9(\"Хандалт, борлуулалт (ДЕМО) харах\"):::uc\n    U10(\"Мэдэгдэл — бүгдийг сонгох\"):::uc\n  end\n  X0[\"AI: Gemini / дүрэм\"]:::ext\n  A0 --- U0\n  A0 --- U1\n  A0 --- U2\n  A0 --- U3\n  U3 -.-> X0\n  A0 --- U4\n  U4 -.-> X0\n  A0 --- U5\n  A0 --- U6\n  A0 --- U7\n  A0 --- U8\n  A0 --- U9\n  A0 --- U10"
  },
  {
   "key": "uc_newsroom",
@@ -17,27 +17,27 @@
    1609,
    1620
   ],
-  "mermaid": "flowchart LR\n  classDef actor fill:#fff,stroke:#0c2430,stroke-width:2px,color:#0c2430,font-weight:bold\n  classDef uc fill:#e2f0f2,stroke:#0f6f7c,color:#0c2430\n  classDef ext fill:#eeebfa,stroke:#5b4bb7,color:#0c2430\n  A0([\"Редакц\"]):::actor\n  A1([\"Редакцын редактор\"]):::actor\n  A2([\"Pulse.mn редактор\"]):::actor\n  subgraph S[Pulse.mn]\n    direction TB\n    U0(\"Хуулийн этгээдээр бүртгүүлэх\"):::uc\n    U1(\"Сэтгүүлчийн гишүүнчлэл батлах\"):::uc\n    U2(\"Редакцын редактор нэмэх / идэвхгүй болгох\"):::uc\n    U3(\"Контент шалгаж шийдвэр гаргах\"):::uc\n    U4(\"Залруулга, хариу тайлбар нийтлэх\"):::uc\n    U5(\"Топ мэдээ тавих — хугацаатай\"):::uc\n    U6(\"Мэдээ лицензлэх — худалдан авах\"):::uc\n    U7(\"Сэтгүүлчид үнэлгээ өгөх\"):::uc\n    U8(\"Амлалтын төлөв — нотолгоотой\"):::uc\n  end\n  X0[\"AI: Gemini / дүрэм\"]:::ext\n  X1[\"Төлбөр — ДЕМО\"]:::ext\n  A0 --- U0\n  A0 --- U1\n  A0 --- U2\n  A0 --- U3\n  A1 --- U3\n  A2 --- U3\n  U3 -.-> X0\n  A1 --- U4\n  A2 --- U4\n  A0 --- U5\n  A1 --- U5\n  A2 --- U5\n  A0 --- U6\n  U6 -.-> X1\n  A0 --- U7\n  U7 -.-> X0\n  A2 --- U8"
+  "mermaid": "flowchart LR\n  classDef actor fill:#fff,stroke:#0c2430,stroke-width:2px,color:#0c2430,font-weight:bold\n  classDef uc fill:#e2f0f2,stroke:#0f6f7c,color:#0c2430\n  classDef ext fill:#eeebfa,stroke:#5b4bb7,color:#0c2430\n  A0([\"Редакц\"]):::actor\n  A1([\"Редакцын редактор\"]):::actor\n  A2([\"Pulse.mn редактор\"]):::actor\n  subgraph S[Pulse.mn]\n    direction TB\n    U0(\"Хуулийн этгээдээр бүртгүүлэх\"):::uc\n    U1(\"Сэтгүүлчийн гишүүнчлэл батлах\"):::uc\n    U2(\"Редакцын редактор нэмэх / идэвхгүй болгох\"):::uc\n    U3(\"Мэдээ шалгаж шийдвэр гаргах\"):::uc\n    U4(\"Залруулга, хариу тайлбар нийтлэх\"):::uc\n    U5(\"Топ мэдээ тавих — хугацаатай\"):::uc\n    U6(\"Мэдээ лицензлэх — худалдан авах\"):::uc\n    U7(\"Сэтгүүлчид үнэлгээ өгөх\"):::uc\n    U8(\"Амлалтын төлөв — нотолгоотой\"):::uc\n  end\n  X0[\"AI: Gemini / дүрэм\"]:::ext\n  X1[\"Төлбөр — ДЕМО\"]:::ext\n  A0 --- U0\n  A0 --- U1\n  A0 --- U2\n  A0 --- U3\n  A1 --- U3\n  A2 --- U3\n  U3 -.-> X0\n  A1 --- U4\n  A2 --- U4\n  A0 --- U5\n  A1 --- U5\n  A2 --- U5\n  A0 --- U6\n  U6 -.-> X1\n  A0 --- U7\n  U7 -.-> X0\n  A2 --- U8"
  },
  {
   "key": "uc_citizen",
   "title": "Use case — Иргэн",
   "png": "C:\\Users\\Asus\\Desktop\\Busuk-Brain\\pulse-mn\\docs\\_build\\uml\\uc_citizen.png",
   "size": [
-   1357,
+   1394,
    1790
   ],
-  "mermaid": "flowchart LR\n  classDef actor fill:#fff,stroke:#0c2430,stroke-width:2px,color:#0c2430,font-weight:bold\n  classDef uc fill:#e2f0f2,stroke:#0f6f7c,color:#0c2430\n  classDef ext fill:#eeebfa,stroke:#5b4bb7,color:#0c2430\n  A0([\"Иргэн\"]):::actor\n  subgraph S[Pulse.mn]\n    direction TB\n    U0(\"Мэдээ хайх, ангилал, Шуурхай\"):::uc\n    U1(\"Pulse Trust карт, залруулга харах\"):::uc\n    U2(\"Сэтгэгдэл — нэрээ нууцлах\"):::uc\n    U3(\"Статистикийн самбар, аймаг харьцуулах\"):::uc\n    U4(\"Амлалт: тойрог, 3D газрын зураг, хугацаа\"):::uc\n    U5(\"Амлалтын явцын зураг оруулах\"):::uc\n    U6(\"Дэлхийн мэдээ үзэх\"):::uc\n    U7(\"Гомдол гаргах\"):::uc\n    U8(\"Үнэлгээ өгөх\"):::uc\n    U9(\"Хувийн мэдээлэл татах / бүртгэл устгах\"):::uc\n  end\n  X0[\"AI: Gemini / дүрэм\"]:::ext\n  X1[\"parliament.mn\"]:::ext\n  X2[\"RSS эх сурвалж\"]:::ext\n  A0 --- U0\n  A0 --- U1\n  A0 --- U2\n  A0 --- U3\n  A0 --- U4\n  U4 -.-> X1\n  A0 --- U5\n  U5 -.-> X0\n  A0 --- U6\n  U6 -.-> X2\n  A0 --- U7\n  A0 --- U8\n  A0 --- U9"
+  "mermaid": "flowchart LR\n  classDef actor fill:#fff,stroke:#0c2430,stroke-width:2px,color:#0c2430,font-weight:bold\n  classDef uc fill:#e2f0f2,stroke:#0f6f7c,color:#0c2430\n  classDef ext fill:#eeebfa,stroke:#5b4bb7,color:#0c2430\n  A0([\"Иргэн\"]):::actor\n  subgraph S[Pulse.mn]\n    direction TB\n    U0(\"Мэдээ хайх, ангилал, Шуурхай\"):::uc\n    U1(\"Pulse Trust карт, залруулга харах\"):::uc\n    U2(\"Сэтгэгдэл — нэрээ нууцлах\"):::uc\n    U3(\"Статистикийн самбар, аймаг харьцуулах\"):::uc\n    U4(\"Амлалт: тойрог бүрээр гишүүд, явц, хугацаа\"):::uc\n    U5(\"Амлалтын явцын зураг оруулах\"):::uc\n    U6(\"Дэлхийн мэдээ үзэх\"):::uc\n    U7(\"Гомдол гаргах\"):::uc\n    U8(\"Үнэлгээ өгөх\"):::uc\n    U9(\"Хувийн мэдээлэл татах / бүртгэл устгах\"):::uc\n  end\n  X0[\"AI: Gemini / дүрэм\"]:::ext\n  X1[\"parliament.mn\"]:::ext\n  X2[\"RSS эх сурвалж\"]:::ext\n  A0 --- U0\n  A0 --- U1\n  A0 --- U2\n  A0 --- U3\n  A0 --- U4\n  U4 -.-> X1\n  A0 --- U5\n  U5 -.-> X0\n  A0 --- U6\n  U6 -.-> X2\n  A0 --- U7\n  A0 --- U8\n  A0 --- U9"
  },
  {
   "key": "uc_admin",
   "title": "Use case — Админ",
   "png": "C:\\Users\\Asus\\Desktop\\Busuk-Brain\\pulse-mn\\docs\\_build\\uml\\uc_admin.png",
   "size": [
-   1652,
+   1512,
    1620
   ],
-  "mermaid": "flowchart LR\n  classDef actor fill:#fff,stroke:#0c2430,stroke-width:2px,color:#0c2430,font-weight:bold\n  classDef uc fill:#e2f0f2,stroke:#0f6f7c,color:#0c2430\n  classDef ext fill:#eeebfa,stroke:#5b4bb7,color:#0c2430\n  A0([\"Админ\"]):::actor\n  subgraph S[Pulse.mn]\n    direction TB\n    U0(\"Хэрэглэгч, эрх, баталгаажуулалт\"):::uc\n    U1(\"Контент хянах, нуух — хууль зүйн үндэслэл\"):::uc\n    U2(\"Гомдол шийдвэрлэх\"):::uc\n    U3(\"Төлбөр хянах, буцаах\"):::uc\n    U4(\"Амлалт: хугацаа, явц, байршил, урьдчилан баталгаажсан зураг\"):::uc\n    U5(\"Иргэний явцын мэдээ шалгах\"):::uc\n    U6(\"УИХ-ын гишүүд импортлох\"):::uc\n    U7(\"Статистик: эх сурвалж, үзүүлэлт, түүх сэргээх\"):::uc\n    U8(\"Нөөцлөлт, аудит лог\"):::uc\n  end\n  X0[\"Төлбөр — ДЕМО\"]:::ext\n  X1[\"parliament.mn\"]:::ext\n  A0 --- U0\n  A0 --- U1\n  A0 --- U2\n  A0 --- U3\n  U3 -.-> X0\n  A0 --- U4\n  A0 --- U5\n  A0 --- U6\n  U6 -.-> X1\n  A0 --- U7\n  A0 --- U8"
+  "mermaid": "flowchart LR\n  classDef actor fill:#fff,stroke:#0c2430,stroke-width:2px,color:#0c2430,font-weight:bold\n  classDef uc fill:#e2f0f2,stroke:#0f6f7c,color:#0c2430\n  classDef ext fill:#eeebfa,stroke:#5b4bb7,color:#0c2430\n  A0([\"Админ\"]):::actor\n  subgraph S[Pulse.mn]\n    direction TB\n    U0(\"Хэрэглэгч, эрх, баталгаажуулалт\"):::uc\n    U1(\"Мэдээ хянах, нуух — хууль зүйн үндэслэл\"):::uc\n    U2(\"Гомдол шийдвэрлэх\"):::uc\n    U3(\"Төлбөр хянах, буцаах\"):::uc\n    U4(\"Амлалт: хугацаа, явц, урьдчилан баталгаажсан зураг\"):::uc\n    U5(\"Иргэний явцын мэдээ шалгах\"):::uc\n    U6(\"УИХ-ын гишүүд импортлох\"):::uc\n    U7(\"Статистик: эх сурвалж, үзүүлэлт, түүх сэргээх\"):::uc\n    U8(\"Нөөцлөлт, аудит лог\"):::uc\n  end\n  X0[\"Төлбөр — ДЕМО\"]:::ext\n  X1[\"parliament.mn\"]:::ext\n  A0 --- U0\n  A0 --- U1\n  A0 --- U2\n  A0 --- U3\n  U3 -.-> X0\n  A0 --- U4\n  A0 --- U5\n  A0 --- U6\n  U6 -.-> X1\n  A0 --- U7\n  A0 --- U8"
  },
  {
   "key": "act_review",
@@ -77,11 +77,11 @@
    1507,
    1896
   ],
-  "mermaid": "flowchart TD\n  s((●)) --> a1[Нэвтэрсэн иргэн амлалт сонгоно]\n  a1 --> a2[Тайлбар, зураг jpg/png/webp ≤10MB, байршил, явцын үнэлгээ]\n  a2 --> a3[sha256 + dHash тооцоолох]\n  a3 --> a4[AI урьдчилсан шалгалт:<br/>давхар зураг, байршлаас >5 км,<br/>богино тайлбар → оноо 0–100]\n  a4 --> a5[Шалгаж буй төлөвтэй хадгална — нийтэд харагдахгүй]\n  a5 --> d1{Админ / редактор<br/>шийдвэр}\n  d1 -- Баталгаажуулах --> b1[Амлалтын явц % шинэчлэх; нотлох баримт PledgeEvidence үүсгэх]\n  b1 --> b2([Нийтэд харагдана; иргэнд мэдэгдэл])\n  d1 -- Татгалзах --> c1([Татгалзсан; иргэнд мэдэгдэл])"
+  "mermaid": "flowchart TD\n  s((●)) --> a1[Нэвтэрсэн иргэн амлалт сонгоно]\n  a1 --> a2[Тайлбар, зураг jpg/png/webp ≤10MB, байршил, явцын үнэлгээ]\n  a2 --> a3[sha256 + dHash тооцоолох]\n  a3 --> a4[AI урьдчилсан шалгалт:<br/>давхар зураг, байршил өгсөн бол >5 км,<br/>богино тайлбар → оноо 0–100]\n  a4 --> a5[Шалгаж буй төлөвтэй хадгална — нийтэд харагдахгүй]\n  a5 --> d1{Админ / редактор<br/>шийдвэр}\n  d1 -- Баталгаажуулах --> b1[Амлалтын явц % шинэчлэх; нотлох баримт PledgeEvidence үүсгэх]\n  b1 --> b2([Нийтэд харагдана; иргэнд мэдэгдэл])\n  d1 -- Татгалзах --> c1([Татгалзсан; иргэнд мэдэгдэл])"
  },
  {
   "key": "state_content",
-  "title": "State — Контентын төлөв",
+  "title": "State — Мэдээний төлөв",
   "png": "C:\\Users\\Asus\\Desktop\\Busuk-Brain\\pulse-mn\\docs\\_build\\uml\\state_content.png",
   "size": [
    1160,
@@ -91,7 +91,7 @@
  },
  {
   "key": "seq_submit",
-  "title": "Sequence — Контент байршуулж шалгуулах",
+  "title": "Sequence — Мэдээ байршуулж шалгуулах",
   "png": "C:\\Users\\Asus\\Desktop\\Busuk-Brain\\pulse-mn\\docs\\_build\\uml\\seq_submit.png",
   "size": [
    2925,
@@ -124,14 +124,14 @@
   "title": "Deployment — Байршуулалт",
   "png": "C:\\Users\\Asus\\Desktop\\Busuk-Brain\\pulse-mn\\docs\\_build\\uml\\deploy.png",
   "size": [
-   2413,
+   2377,
    955
   ],
-  "mermaid": "flowchart LR\n  classDef n fill:#fff,stroke:#0c2430,stroke-width:1.5px,color:#0c2430\n  classDef ext fill:#eeebfa,stroke:#5b4bb7,color:#0c2430\n  U[Хэрэглэгчийн хөтөч / гар утас]:::n\n  P[Vercel · pulse-mn-platform<br/>Next.js 14]:::n\n  AD[Vercel · pulse-mn-admin<br/>Next.js 14]:::n\n  API[Vercel · pulse-mn-api<br/>Django 5 + DRF, sin1]:::n\n  DB[(Neon Postgres)]:::n\n  BL[(Vercel Blob — медиа)]:::n\n  CR[Vercel Cron — өдөр бүр]:::n\n  G[Gemini API — сонголттой]:::ext\n  R[RSS эх сурвалжууд]:::ext\n  PM[parliament.mn API]:::ext\n  OSM[OpenFreeMap / OSM 3D tiles]:::ext\n  GH[GitHub · BuzukLuka/pulse-mn]:::ext\n  U -- HTTPS --> P\n  U -- HTTPS --> AD\n  U -- vector tiles --> OSM\n  P -- REST /api/v1 JWT --> API\n  AD -- REST /api/v1 JWT --> API\n  API -- SQL --> DB\n  API -- PUT --> BL\n  CR -- /world-news/refresh --> API\n  API -.-> G\n  API -.-> R\n  API -.-> PM\n  GH -- push → deploy --> P & AD & API"
+  "mermaid": "flowchart LR\n  classDef n fill:#fff,stroke:#0c2430,stroke-width:1.5px,color:#0c2430\n  classDef ext fill:#eeebfa,stroke:#5b4bb7,color:#0c2430\n  U[Хэрэглэгчийн хөтөч / гар утас]:::n\n  P[Vercel · pulse-mn-platform<br/>Next.js 14]:::n\n  AD[Vercel · pulse-mn-admin<br/>Next.js 14]:::n\n  API[Vercel · pulse-mn-api<br/>Django 5 + DRF, sin1]:::n\n  DB[(Neon Postgres)]:::n\n  BL[(Vercel Blob — медиа)]:::n\n  CR[Vercel Cron — өдөр бүр]:::n\n  G[Gemini API — сонголттой]:::ext\n  R[RSS эх сурвалжууд]:::ext\n  PM[parliament.mn API]:::ext\n  GH[GitHub · BuzukLuka/pulse-mn]:::ext\n  U -- HTTPS --> P\n  U -- HTTPS --> AD\n  P -- REST /api/v1 JWT --> API\n  AD -- REST /api/v1 JWT --> API\n  API -- SQL --> DB\n  API -- PUT --> BL\n  CR -- /world-news/refresh --> API\n  API -.-> G\n  API -.-> R\n  API -.-> PM\n  GH -- push → deploy --> P & AD & API"
  },
  {
   "key": "cls_content",
-  "title": "Class — Хэрэглэгч, контент",
+  "title": "Class — Хэрэглэгч, мэдээ",
   "png": "C:\\Users\\Asus\\Desktop\\Busuk-Brain\\pulse-mn\\docs\\_build\\uml\\cls_content.png",
   "size": [
    2558,

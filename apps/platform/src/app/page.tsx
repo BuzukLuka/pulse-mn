@@ -46,21 +46,6 @@ function NewsCard({ c, lead }: { c: Content; lead?: boolean }) {
   );
 }
 
-function SideItem({ c }: { c: Content }) {
-  return (
-    <a href={`/news/${c.id}`} className="card">
-      <Cover image={imageOf(c)} seed={c.category_slug} label="" />
-
-      <div>
-        <h3>{c.title}</h3>
-        <div className="muted" style={{ fontSize: 13 }}>
-          {c.category_name} · {fmtDate(c.published_at ?? c.event_date)}
-        </div>
-      </div>
-    </a>
-  );
-}
-
 export default function Home() {
   const [q, setQ] = useState("");
   const [province, setProvince] = useState("");
@@ -113,104 +98,26 @@ export default function Home() {
   const results = data?.results ?? [];
   const showFeatured = page === 1 && !q && !fresh && results.length >= 3;
 
-  const [lead, ...rest] = results;
+  const [, ...rest] = results;
 
-  const side = showFeatured ? rest.slice(0, 3) : [];
   const grid = showFeatured ? rest.slice(3) : results;
   const filtered = !!(q || province || category || fresh);
 
   return (
     <>
-      <TopStories />
+      <Front fallback={showFeatured ? results : []} />
 
-      <div className="newsroom-kicker">
-        <span>МОНГОЛЫН МЭДЭЭ</span>
-        <span>БАРИМТ • НЯГТАЛГАА • ИЛ ТОД БАЙДАЛ</span>
-      </div>
-
-      <section className="hero">
-        <svg
-          className="pulse-line"
-          viewBox="0 0 640 160"
-          fill="none"
-          aria-hidden
-        >
-          <path
-            d="M0 90h180l22-58 34 112 30-96 20 42h70l16-30 18 30h250"
-            stroke="#e8432a"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-
-        <div className="eyebrow">
-          <span className="live" /> Шууд · Орон нутгаас
-        </div>
-
-        <h1>
-          Баримтад тулгуурласан
-          <br />
-          <em>мэдээлэл.</em>
-        </h1>
-
-        <p className="lead">
-          Монгол орны өнцөг булан бүрээс ирсэн мэдээ, мэдээллийг редакцын
-          хяналт болон AI тусламжтайгаар нягталж хүргэнэ.
-        </p>
-
+      <div className="front-tools">
         <label className="search">
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            aria-hidden
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
+            <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
           </svg>
-
-          <input
-            aria-label="Хайх"
-            placeholder="Түлхүүр үг, аймаг, сэдвээр хайх…"
-            value={q}
-            onChange={(e) => {
-              setQ(e.target.value);
-              setPage(1);
-            }}
-          />
-
-          {q && (
-            <button
-              className="btn sm secondary"
-              onClick={() => setQ("")}
-            >
-              Цэвэрлэх
-            </button>
-          )}
+          <input aria-label="Хайх" placeholder="Түлхүүр үг, аймаг, сэдвээр хайх…" value={q}
+            onChange={(e) => { setQ(e.target.value); setPage(1); }} />
+          {q && <button className="btn sm secondary" onClick={() => setQ("")}>Цэвэрлэх</button>}
         </label>
-
-        <div className="hero-stats">
-          <div>
-            <b>{data?.count ?? "—"}</b>
-            <span>Баталгаажсан мэдээ</span>
-          </div>
-
-          <div>
-            <b>{provinces.length || "21"}</b>
-            <span>Аймаг, нийслэл</span>
-          </div>
-
-          <div>
-            <b>AI</b>
-            <span>Давхар шалгалт</span>
-          </div>
-        </div>
-      </section>
+        <small className="muted">{data?.count ?? "—"} баталгаажсан мэдээ · {provinces.length || 21} аймаг, нийслэл</small>
+      </div>
 
       {fresh && (
         <div
@@ -305,7 +212,7 @@ export default function Home() {
             action={
               <div className="row" style={{ justifyContent: "center" }}>
                 <a className="btn" href="/stats">
-                  Статистик үзэх
+                  Мэдээллийн самбар
                 </a>
                 <a className="btn secondary" href="/pledges">
                   Амлалтын хяналт
@@ -319,23 +226,10 @@ export default function Home() {
         )
       )}
 
-      {showFeatured && (
-        <section className="featured">
-          <NewsCard c={lead} lead />
-
-          <div className="side-list">
-            {side.map((c) => (
-              <SideItem key={c.id} c={c} />
-            ))}
-          </div>
-        </section>
-      )}
-
       {grid.length > 0 && (
         <>
           {showFeatured && (
             <div className="news-section-heading">
-              <span className="eyebrow">ШИНЭ МЭДЭЭ</span>
               <h2>Сүүлийн мэдээ</h2>
             </div>
           )}
@@ -436,35 +330,39 @@ function WorldStrip() {
   );
 }
 
-/** Топ мэдээ */
-function TopStories() {
-  const [items, setItems] = useState<Content[]>([]);
-
+/** Сонины нүүр: зүүнд гол мэдээний гарчиг, голд зураг, баруунд онцлох мэдээ.
+ *  Топ мэдээ (хугацаатай) байвал түүнийг, үгүй бол хамгийн сүүлийн мэдээг гол болгоно. */
+function Front({ fallback }: { fallback: Content[] }) {
+  const [top, setTop] = useState<Content[]>([]);
   useEffect(() => {
-    api<Paginated<Content>>("/news/?featured=1", { auth: false })
-      .then((d) => setItems(d.results))
-      .catch(() => {});
+    api<Paginated<Content>>("/news/?featured=1", { auth: false }).then((d) => setTop(d.results)).catch(() => {});
   }, []);
-
+  const seen = new Set<number>();
+  const items = [...top, ...fallback].filter((c) => (seen.has(c.id) ? false : (seen.add(c.id), true)));
   if (!items.length) return null;
-
-  const [lead, ...rest] = items;
-
+  const [lead, ...side] = items;
   return (
-    <section style={{ marginBottom: 22 }}>
-      <div className="eyebrow">Топ мэдээ</div>
-
-      <div className={rest.length ? "featured" : ""}>
-        <NewsCard c={lead} lead />
-
-        {rest.length > 0 && (
-          <div className="side-list">
-            {rest.slice(0, 3).map((c) => (
-              <SideItem key={c.id} c={c} />
-            ))}
-          </div>
-        )}
-      </div>
+    <section className="front">
+      <a href={`/news/${lead.id}`} className="front-lead">
+        {lead.is_featured && <div className="kicker">Топ мэдээ</div>}
+        <h1>{lead.title}</h1>
+        <p>{summaryOf(lead, 240)}</p>
+        <div className="byline">{lead.author_name}{lead.province_name ? ` · ${lead.province_name}` : ""} · {fmtDate(lead.published_at ?? lead.event_date)}</div>
+      </a>
+      <a href={`/news/${lead.id}`} className="front-img">
+        <Cover image={imageOf(lead)} seed={lead.category_slug} label={lead.category_name} chip={lead.category_name}
+          trust={lead.trust?.editor_verified ? lead.trust.score : null} />
+      </a>
+      <aside className="front-side">
+        <div className="kicker">Онцлох ›</div>
+        {side.slice(0, 4).map((c) => (
+          <a key={c.id} href={`/news/${c.id}`}>
+            <small className="muted">{c.category_name}{c.province_name ? ` · ${c.province_name}` : ""}</small>
+            <h3>{c.title}</h3>
+            <small className="muted">{fmtDate(c.published_at ?? c.event_date)}</small>
+          </a>
+        ))}
+      </aside>
     </section>
   );
 }
