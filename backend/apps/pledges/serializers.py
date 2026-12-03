@@ -63,8 +63,8 @@ class PoliticianSerializer(serializers.ModelSerializer):
         model = Politician
         fields = ["id", "name", "position", "party", "province", "province_name", "district",
                   "district_name", "term_year", "parliament_id", "photo_url", "profile_url", "constituency_number",
-                  "constituency_name", "election_system", "votes"]
-        read_only_fields = ["parliament_id"]
+                  "constituency_name", "election_system", "votes", "extra_positions", "activity", "activity_synced_at"]
+        read_only_fields = ["parliament_id", "extra_positions", "activity", "activity_synced_at"]
         validators = []
 
     def validate(self, a):

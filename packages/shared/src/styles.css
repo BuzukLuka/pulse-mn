@@ -692,3 +692,31 @@ h2{font-family:var(--font-serif),Georgia,serif;font-weight:700;letter-spacing:-.
 .front-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}
 .front-tools .search{flex:1;max-width:560px}
 @media(max-width:960px){.front{grid-template-columns:1fr}.front-img{order:-1}.front-side{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:16px}}
+
+/* ───────── УИХ-ын суудлын схем (амлалтын hero) ───────── */
+.hemi-wrap{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 16px 10px;margin:6px 0 18px}
+.hemi-head{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.hemi-head .pill{font-size:12px;padding:4px 10px}
+.hemi-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+.hemi-body{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:18px;align-items:end}
+.hemi{position:relative;width:100%;max-width:600px;aspect-ratio:2/1.04;margin:0 auto}
+.seat{position:absolute;width:4.6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2.5px solid #9aa5b1;
+  overflow:hidden;background:var(--gray-bg);display:block;transition:transform .12s,opacity .12s}
+.seat img{width:100%;height:100%;object-fit:cover;display:block}
+.seat span{font-size:8px;display:grid;place-items:center;height:100%}
+.seat:hover{transform:translate(-50%,-50%) scale(1.9);z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.seat.dim{opacity:.18}
+.seat.low{box-shadow:0 0 0 2px rgba(192,40,27,.25)}
+.hemi-center{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);text-align:center;line-height:1.1}
+.hemi-center b{font-family:var(--font-serif);font-size:clamp(18px,2.4vw,26px);display:block}
+.hemi-center small{color:var(--muted);font-size:11.5px}
+.hemi-side{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.hemi-legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:4px}
+.hemi-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+.hemi-low{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
+.hemi-low img{width:24px;height:24px;border-radius:50%;object-fit:cover}
+.hemi-low span{flex:1;min-width:0}
+.hemi-low:hover{text-decoration:none;background:var(--bg-2)}
+.att-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--gray-bg)}
+.att-bar i{display:block;height:100%}
+@media(max-width:820px){.hemi-body{grid-template-columns:1fr}.seat{border-width:1.5px}}

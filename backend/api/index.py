@@ -16,7 +16,7 @@ def _bootstrap():
             call_command("migrate", interactive=False, verbosity=0)
         from apps.pledges.models import Politician
         if not Politician.objects.filter(parliament_id__isnull=False).exists():
-            call_command("import_parliament", verbosity=0)
+            call_command("import_parliament", no_activity=True, verbosity=0)
     except Exception as e:  # noqa: BLE001 — ачаалалт унагахгүй, логд үлдээнэ
         print("bootstrap:", e, file=sys.stderr)
 

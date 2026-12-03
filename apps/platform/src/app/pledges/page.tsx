@@ -1,6 +1,7 @@
 "use client";
 import { api, PLEDGE_LABEL, Progress, type Pledge, type PledgeStats, type PledgeStatus, type Politician } from "@pulse/shared";
 import { useEffect, useMemo, useState } from "react";
+import Hemicycle, { attendanceTone } from "@/components/Hemicycle";
 
 const PARTY_LIST = "PROPORTIONAL";
 
@@ -13,7 +14,10 @@ function MemberRow({ p, progress }: { p: Politician; progress: number | null }) 
       <div style={{ flex: 1, minWidth: 0 }}>
         <div className="row spread" style={{ gap: 8 }}>
           <b>{p.name}</b>
-          {s.total ? <span className="badge green">{s.total} амлалт</span> : <span className="badge gray">Мэдээлэл байхгүй</span>}
+          <span className="row" style={{ gap: 6 }}>
+            {p.activity?.attendance?.percentage != null && <span className="badge" style={{ color: attendanceTone(p.activity.attendance.percentage), background: "var(--gray-bg)" }}>Ирц {p.activity.attendance.percentage}%</span>}
+            {s.total ? <span className="badge green">{s.total} амлалт</span> : <span className="badge gray">Амлалт: мэдээлэл байхгүй</span>}
+          </span>
         </div>
         <div className="muted" style={{ fontSize: 13 }}>{p.position} · {p.party || "—"}{p.votes ? ` · ${p.votes.toLocaleString()} санал` : ""}</div>
         {s.total ? (
@@ -78,6 +82,8 @@ export default function PledgesPage() {
       <h1>Амлалтын хяналт</h1>
       <p className="muted">Улсын Их Хурлын гишүүд тойрог бүрээр. Мэдээллийн эх сурвалж: <a href="https://parliament.mn" target="_blank" rel="noreferrer">parliament.mn</a>.
         Амлалт бүрийн биелэлтийг нотлох баримт, иргэдийн баталгаажсан зургаар хянана.</p>
+
+      <Hemicycle members={pols} />
 
       <div className="kpis">
         <div className="card kpi-card"><div className="muted">УИХ-ын гишүүн</div><div className="stat">{pols.length}</div></div>

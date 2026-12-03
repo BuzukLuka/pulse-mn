@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import ComplaintForm from "@/components/ComplaintForm";
 import PledgeUpdateForm from "@/components/PledgeUpdateForm";
+import ParliamentActivity from "@/components/ParliamentActivity";
 
 export default function PoliticianPage() {
   const { id } = useParams<{ id: string }>(); const { user } = useAuth();
@@ -34,9 +35,10 @@ export default function PoliticianPage() {
           </p>
         </div>
       </div>
+      <div style={{ marginTop: 16 }}><ParliamentActivity p={p} /></div>
       <div className="grid g-2" style={{ marginTop: 16 }}>
-        <div className="card"><h3>Биелэлт (төлвөөр)</h3>{p.stats.total ? <PledgeBar stats={p.stats} /> : <span className="badge gray">Мэдээлэл байхгүй</span>}</div>
-        <div className="card"><h3>Дундаж явц</h3><div className="row"><div style={{ flex: 1 }}><Progress value={avg} /></div><b>{avg}%</b></div>
+        <div className="card"><h3>Амлалтын биелэлт (төлвөөр)</h3>{p.stats.total ? <PledgeBar stats={p.stats} /> : <span className="badge gray">Мэдээлэл байхгүй</span>}</div>
+        <div className="card"><h3>Амлалтын дундаж явц</h3><div className="row"><div style={{ flex: 1 }}><Progress value={avg} /></div><b>{avg}%</b></div>
           <small className="muted">{pledges.length} амлалт · {pledges.filter((x) => x.deadline && new Date(x.deadline) < new Date() && x.progress < 100).length} нь хугацаа хэтэрсэн</small></div>
       </div>
       <h2>Амлалтууд</h2>

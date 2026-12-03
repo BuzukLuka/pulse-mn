@@ -3,5 +3,6 @@
   "regions": ["iad1"],
   "builds": [{ "src": "api/index.py", "use": "@vercel/python", "config": { "maxDuration": 60 } }],
   "routes": [{ "src": "/(.*)", "dest": "api/index.py" }],
-  "crons": [{ "path": "/api/v1/world-news/refresh/", "schedule": "0 1 * * *" }]
+  "crons": [{ "path": "/api/v1/world-news/refresh/", "schedule": "0 1 * * *" },
+            { "path": "/api/v1/pledges/politicians/sync/", "schedule": "0 2 * * *" }]
 }

@@ -24,6 +24,10 @@ class Politician(models.Model):
     constituency_name = models.CharField(max_length=120, blank=True)
     election_system = models.CharField(max_length=20, blank=True)  # MAJORITARIAN | PROPORTIONAL
     votes = models.PositiveIntegerField(null=True, blank=True)
+    # parliament.mn: байнгын хороо дахь албан тушаал, үйл ажиллагаа (ирц, санал хураалт, үг, хуулийн төсөл)
+    extra_positions = models.JSONField(default=list, blank=True)
+    activity = models.JSONField(default=dict, blank=True)
+    activity_synced_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         ordering = ["name"]

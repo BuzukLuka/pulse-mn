@@ -90,6 +90,15 @@ export interface Politician {
   district: number | null; term_year: number; stats: PledgeStats; pledges?: Pledge[];
   parliament_id?: number | null; photo_url?: string; profile_url?: string; constituency_number?: number | null;
   constituency_name?: string; election_system?: string; votes?: number | null;
+  extra_positions?: string[]; activity?: ParliamentActivity; activity_synced_at?: string | null;
+}
+/** parliament.mn: ирц, санал хураалт, үг, хуулийн төсөл */
+export interface ParliamentActivity {
+  attendance?: { percentage: number | null; present: number | null; total: number | null; on_time?: number | null; late?: number | null;
+    leave?: number | null; medical_leave?: number | null; local_trip?: number | null; foreign_trip?: number | null; absent?: number | null };
+  votes?: { tracked: number | null; for: number | null; against: number | null; not_participated: number | null };
+  speeches?: number | null;
+  bills?: { count: number | null; items: { title: string; link: string; date: string | null; role: string }[] };
 }
 export interface Constituency { constituency_number: number; constituency_name: string; members: number }
 export interface PledgeUpdate {

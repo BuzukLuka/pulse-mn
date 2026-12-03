@@ -780,18 +780,42 @@ class PledgeProgressTests(Base):
         self.assertTrue(Notification.objects.filter(user=self.citizen, title__contains="баталгаажлаа").exists())
 
     def test_import_parliament(self):
-        from apps.pledges.management.commands import import_parliament as imp
+        """parliament.mn-ийн шинэ API: гишүүд, албан тушаал, тойрог, ирц, санал хураалт, үг, хуулийн төсөл; давхар товч нэр."""
+        from apps.pledges import parliament as pm
         from apps.pledges.models import Politician
-        lst = {"members": [{"id": 5, "first_name": "Номин", "last_name": "Бат", "profile_image": "https://parliament.mn/p.jpg",
-                            "party": {"name": "Ардчилсан нам"}}]}
-        det = {"short_name": "Б.Номин", "election_results": [{"constituency_number": 3, "constituency_name": "Архангай",
-               "election_system": "MAJORITARIAN", "votes_received": 12345}]}
-        resp = mock.Mock(json=mock.Mock(return_value=lst))
-        with mock.patch.object(imp.requests, "get", return_value=resp), mock.patch.object(imp, "detail", return_value=det):
+        pos = [{"name": "Дарга", "unit_type": "PARLIAMENT", "display_order": 1, "unit_name": "Улсын Их Хурал"},
+               {"name": "Дарга", "unit_type": "COMMITTEE", "display_order": 2, "unit_name": "Төсвийн байнгын хороо"}]
+        mk = lambda i, last, first, positions=(): {"id": i, "first_name": first, "last_name": last, "profile_image": "https://parliament.mn/p.jpg",
+                                                  "party": {"name": "Ардчилсан нам"}, "positions": list(positions)}
+        routes = {
+            "parliament/members/": {"members": [mk(5, "Бат", "Номин", pos), mk(6, "Болд", "Номин")]},
+            "election/members/5/results/": {"results": [{"election": {"is_current": True}, "election_system": "MAJORITARIAN",
+                                                         "constituency": {"number": 3, "name": "Архангай"}, "votes_received": 12345}]},
+            "election/members/6/results/": {"results": []},
+            "attendance/parliament-members/5/": {"summary": {"percentage": 90.2, "present": 147, "total": 163, "absent": 1}},
+            "poll/members/5/votes/": {"summary": {"tracked_polls": 10, "for_count": 7, "against_count": 2, "not_participated_count": 1}},
+            "protocol/members/5/speeches/": {"count": 42},
+            "billbulletin/members/5/submitted-drafts/": {"count": 1, "results": [{"title": "Усны тухай", "link": "https://d.parliament.mn/t/1",
+                                                                                 "submitted_date": "2026-10-24", "role_display": "Оролцсон"}]},
+        }
+
+        def fake(path, timeout=12):
+            if path not in routes:
+                raise RuntimeError("404")
+            return routes[path]
+        with mock.patch.object(pm, "get", side_effect=fake):
             call_command("import_parliament", verbosity=0)
             call_command("import_parliament", verbosity=0)   # дахин ажиллуулахад давхардахгүй
         p = Politician.objects.get(parliament_id=5)
-        self.assertEqual((p.name, p.constituency_name, p.votes, p.profile_url), ("Б.Номин", "Архангай", 12345, "https://parliament.mn/member/5"))
+        self.assertEqual((p.name, p.position, p.constituency_name, p.votes, p.profile_url),
+                         ("Бат Номин", "УИХ-ын дарга", "Архангай", 12345, "https://parliament.mn/member/5"))
+        self.assertEqual(Politician.objects.get(parliament_id=6).name, "Болд Номин")   # Б.Номин давхардсан → бүтэн нэр
+        self.assertEqual(p.extra_positions, ["Төсвийн байнгын хороо — Дарга"])
+        self.assertEqual((p.activity["attendance"]["percentage"], p.activity["votes"]["for"], p.activity["speeches"], p.activity["bills"]["count"]),
+                         (90.2, 7, 42, 1))
+        self.assertNotIn("attendance", Politician.objects.get(parliament_id=6).activity)   # унасан хэсэг бусдыг унагахгүй
+        r = self.client.get("/api/v1/pledges/politicians/?parliament=1").data
+        self.assertEqual({x["name"]: x["activity"].get("speeches") for x in r}["Бат Номин"], 42)
 
 
 # ---------- Хандалт, мэдэгдэл бүгдийг сонгох ----------

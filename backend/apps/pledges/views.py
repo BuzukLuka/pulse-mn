@@ -19,7 +19,7 @@ class PoliticianViewSet(viewsets.ModelViewSet):
     pagination_class = None
 
     def get_permissions(self):
-        return [permissions.AllowAny()] if self.action in ("list", "retrieve", "compare", "constituencies") else [WRITE()]
+        return [permissions.AllowAny()] if self.action in ("list", "retrieve", "compare", "constituencies", "sync") else [WRITE()]
 
     def get_queryset(self):
         qs = Politician.objects.select_related("province", "district")
@@ -41,6 +41,25 @@ class PoliticianViewSet(viewsets.ModelViewSet):
         if p.get("category"):
             qs = qs.filter(pledges__category_id=p["category"]).distinct()
         return qs.order_by("constituency_number", "name")
+
+    @action(detail=False, methods=["get", "post"])
+    def sync(self, request):
+        """parliament.mn-ээс ирц, санал хураалт, үг, хуулийн төслийг шинэчилнэ (Vercel Cron өдөр бүр).
+        Нийтийн өгөгдөл тул нээлттэй, гэхдээ минутад нэгээс олон удаа ажиллахгүй; хуучирсан (12 цаг) гишүүдийг л татна."""
+        from django.core.cache import cache
+        from . import parliament as pm
+        import time
+        from django.core.management import call_command
+        if not cache.add("parliament-sync-lock", 1, timeout=60):
+            return Response({"updated": 0, "remaining": None, "detail": "Саяхан шинэчилсэн."})
+        t0, members = time.monotonic(), None
+        mps = Politician.objects.filter(parliament_id__isnull=False)
+        # Анх удаа (эсвэл гишүүн дутуу) бол гишүүд, албан тушаал, тойргийг эхлээд шинэчилнэ
+        if mps.count() < 126 or not mps.filter(activity_synced_at__isnull=False).exists():
+            call_command("import_parliament", no_activity=True, verbosity=0)
+            members = Politician.objects.filter(parliament_id__isnull=False).count()
+        r = pm.sync_activity(budget_seconds=max(5, 42 - (time.monotonic() - t0)))
+        return Response({**r, "members": members})
 
     @action(detail=False, methods=["get"])
     def constituencies(self, request):
