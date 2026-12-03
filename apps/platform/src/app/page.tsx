@@ -14,10 +14,112 @@ import {
 } from "@pulse/shared";
 import { useEffect, useState } from "react";
 
+interface CurrencyRatesPayload {
+  base: string;
+  date?: string | null;
+  source?: string;
+  rates: Record<string, number>;
+}
+
+const CURRENCY_CODES = ["USD", "EUR", "CNY", "JPY", "GBP", "KRW"];
+
 const imageOf = (c: Content) => c.media.find((m) => m.kind === "image")?.url;
 
 const summaryOf = (c: Content, n = 160) =>
   c.ai_summary || (c.body.length > n ? c.body.slice(0, n) + "…" : c.body);
+
+function CurrencyStrip({ base = "MNT" }: { base?: string }) {
+  const [ratesData, setRatesData] = useState<CurrencyRatesPayload | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError("");
+
+    api<CurrencyRatesPayload>(
+      `/currency/?base=${encodeURIComponent(base)}`,
+      { auth: false }
+    )
+      .then((res) => {
+        if (active) {
+          setRatesData(res);
+          setError("");
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setError("Валютын ханш татаж чадсангүй.");
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [base]);
+
+  const metaLabel = ratesData?.date
+    ? `Огноо: ${ratesData.date}${ratesData.source ? ` · ${ratesData.source}` : ""}`
+    : ratesData?.source || "theratesapi.com";
+
+  return (
+    <section
+      className="card"
+      style={{
+        marginTop: 16,
+        marginBottom: 16,
+        padding: "12px 16px",
+      }}
+    >
+      <div
+        className="row spread"
+        style={{ marginBottom: 8, gap: 8, flexWrap: "wrap" }}
+      >
+        <b>Валютын ханш ({ratesData?.base || base})</b>
+        <small className="muted">{metaLabel}</small>
+      </div>
+
+      {loading && <small className="muted">Ханш уншиж байна…</small>}
+      {!loading && error && <small className="muted">{error}</small>}
+
+      {!loading && !error && ratesData?.rates && (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
+            gap: 8,
+          }}
+        >
+          {CURRENCY_CODES.map((code) => {
+            const val = ratesData.rates[code];
+            if (typeof val !== "number") return null;
+            return (
+              <div
+                key={code}
+                style={{
+                  padding: "8px 10px",
+                  borderRadius: 8,
+                  border: "1px solid var(--border, #e5e7eb)",
+                }}
+              >
+                <div style={{ fontWeight: 600, fontSize: 13 }}>{code}</div>
+                <div style={{ fontSize: 14 }}>
+                  {val.toLocaleString(undefined, { maximumFractionDigits: 6 })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
 
 function NewsCard({ c, lead }: { c: Content; lead?: boolean }) {
   return (
@@ -106,6 +208,8 @@ export default function Home() {
   return (
     <>
       <Front fallback={showFeatured ? results : []} />
+
+      <CurrencyStrip base="MNT" />
 
       <div className="front-tools">
         <label className="search">
@@ -331,7 +435,7 @@ function WorldStrip() {
 }
 
 /** Сонины нүүр: зүүнд гол мэдээний гарчиг, голд зураг, баруунд онцлох мэдээ.
- *  Топ мэдээ (хугацаатай) байвал түүнийг, үгүй бол хамгийн сүүлийн мэдээг гол болгоно. */
+-  Топ мэдээ (хугацаатай) байвал түүнийг, үгүй бол хамгийн сүүлийн мэдээг гол болгоно. */
 function Front({ fallback }: { fallback: Content[] }) {
   const [top, setTop] = useState<Content[]>([]);
   useEffect(() => {

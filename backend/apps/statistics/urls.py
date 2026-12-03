@@ -1,7 +1,15 @@
 from django.urls import path
 from rest_framework.routers import DefaultRouter
-from .views import (IndicatorViewSet, PublicCompare, PublicIndicators, PublicSeries, SourceViewSet,
-                    backup, restore_value)
+from .views import (
+    IndicatorViewSet,
+    PublicCompare,
+    PublicCurrencyRates,
+    PublicIndicators,
+    PublicSeries,
+    SourceViewSet,
+    backup,
+    restore_value,
+)
 
 router = DefaultRouter()
 router.register("admin/stats/sources", SourceViewSet, basename="stat-sources")
@@ -12,4 +20,5 @@ urlpatterns = [
     path("stats/compare/", PublicCompare.as_view()),
     path("admin/stats/history/<int:history_id>/restore/", restore_value),
     path("admin/backup/", backup),
+    path("currency/", PublicCurrencyRates.as_view(), name="public-currency"),
 ] + router.urls
