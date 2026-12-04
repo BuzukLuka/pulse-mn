@@ -2,6 +2,7 @@
 
 import { api, initials, Shell, useAuth, type Content, type Paginated } from "@pulse/shared";
 import { useEffect, useState, type ReactNode } from "react";
+import WeatherWidget from "./WeatherWidget";
 
 type Item = {
   href: string;
@@ -121,9 +122,10 @@ export default function AppShell({
   );
 
   return (
-    <Shell
-      nav={nav}
-      sub={trending.length ? (
+   <Shell
+  nav={nav}
+  mastExtra={<WeatherWidget />}
+  sub={trending.length ? (
         <>
           <b>Онцлох</b>
           {trending.map((c) => <a key={c.id} href={`/news/${c.id}`}>{c.title.length > 42 ? c.title.slice(0, 42) + "…" : c.title}</a>)}
@@ -138,6 +140,7 @@ export default function AppShell({
               className="btn ghost sm"
               style={{ position: "relative" }}
             >
+              
               🔔
 
               {unread > 0 && (

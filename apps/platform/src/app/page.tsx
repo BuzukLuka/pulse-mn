@@ -14,6 +14,7 @@ import {
 } from "@pulse/shared";
 import { useEffect, useState } from "react";
 
+
 const imageOf = (c: Content) => c.media.find((m) => m.kind === "image")?.url;
 
 const summaryOf = (c: Content, n = 160) =>
@@ -104,10 +105,12 @@ export default function Home() {
   const filtered = !!(q || province || category || fresh);
 
   return (
-    <>
-      <Front fallback={showFeatured ? results : []} />
+   <>
+  <Front fallback={showFeatured ? results : []} />
 
-      <div className="front-tools">
+ 
+
+  <div className="front-tools">
         <label className="search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden>
             <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />

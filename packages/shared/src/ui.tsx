@@ -3,6 +3,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { CHECK_ICON, fmtNum, PLEDGE_LABEL, PLEDGE_TONE, STATUS_LABEL, STATUS_TONE } from "./labels";
 import type { ContentStatus, PledgeStats, PledgeStatus, PublicTrust, Verification } from "./types";
 
+
 export const StatusBadge = ({ status }: { status: ContentStatus }) =>
   <span className={`badge ${STATUS_TONE[status]}`}>{STATUS_LABEL[status]}</span>;
 
@@ -100,8 +101,25 @@ function Dateline() {
   return <span className="mast-date">{s}</span>;
 }
 
-export function Shell({ brand, nav, right, children, variant = "site", footer = true, sub }:
-  { brand?: string; nav: NavItem[]; right?: ReactNode; children: ReactNode; variant?: "site" | "app"; footer?: boolean; sub?: ReactNode }) {
+export function Shell({
+  brand,
+  nav,
+  right,
+  children,
+  variant = "site",
+  footer = true,
+  sub,
+  mastExtra,
+}: {
+  brand?: string;
+  nav: NavItem[];
+  right?: ReactNode;
+  children: ReactNode;
+  variant?: "site" | "app";
+  footer?: boolean;
+  sub?: ReactNode;
+  mastExtra?: ReactNode;
+}) {
   const [open, setOpen] = useState(false);
   const active = useActive(nav);
   const links = nav.map((n) => n.children?.length ? (
@@ -113,27 +131,34 @@ export function Shell({ brand, nav, right, children, variant = "site", footer = 
 
   if (variant === "app") {
     return (
-      <div className={`app ${open ? "open" : ""}`}>
-        <aside className="side">
-          <Logo tag={brand} />
-          <nav>{links}</nav>
-          {right && <div className="right">{right}</div>}
-        </aside>
-        <div className="scrim" onClick={() => setOpen(false)} />
-        <div className="app-main">
-          <header className="app-top"><Logo tag={brand} /><MenuButton open={open} onClick={() => setOpen(!open)} /></header>
-          <main className="container">{children}</main>
-        </div>
-      </div>
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 4 }}>
+  <div className="row" style={{ gap: 10 }}>
+    <MenuButton open={open} onClick={() => setOpen(!open)} />
+    <Dateline />
+  </div>
+  <div style={{ marginLeft: 0, width: 300 }}>
+  </div>
+</div>
     );
   }
   return (
     <>
       <header className={`mast ${open ? "open" : ""}`}>
         <div className="mast-util">
-          <div className="row" style={{ gap: 10 }}><MenuButton open={open} onClick={() => setOpen(!open)} /><Dateline /></div>
-          <div className="right">{right}</div>
-        </div>
+  <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 6 }}>
+  <div className="row" style={{ gap: 10 }}>
+    <MenuButton open={open} onClick={() => setOpen(!open)} />
+    <Dateline />
+  </div>
+
+  {mastExtra && (
+    <div style={{ width: "100%", marginTop: 4 }}>
+      {mastExtra}
+    </div>
+  )}
+</div>
+  <div className="right">{right}</div>
+</div>
         <a href="/" className="mast-title" aria-label="Pulse.mn нүүр">Pulse.mn</a>
         <div className="mast-tag">Баримтад суурилсан орон нутгийн мэдээ</div>
         <nav className="mast-nav">{links}</nav>
