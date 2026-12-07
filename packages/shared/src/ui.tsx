@@ -129,16 +129,22 @@ export function Shell({
     </div>
   ) : <a key={n.href} href={n.href} className={n.href === active ? "on" : ""}>{n.label}</a>);
 
+  // Админ / нэвтэрсэн самбар: хажуугийн цэс + агуулга. (Цаг агаарын виджетийн өөрчлөлтөөр энэ хэсэг
+  // зөвхөн огноо харуулдаг болж админ хоосон харагдаж байсныг сэргээв.)
   if (variant === "app") {
     return (
-    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: 4 }}>
-  <div className="row" style={{ gap: 10 }}>
-    <MenuButton open={open} onClick={() => setOpen(!open)} />
-    <Dateline />
-  </div>
-  <div style={{ marginLeft: 0, width: 300 }}>
-  </div>
-</div>
+      <div className={`app ${open ? "open" : ""}`}>
+        <aside className="side">
+          <Logo tag={brand} />
+          <nav>{links}</nav>
+          {right && <div className="right">{right}</div>}
+        </aside>
+        <div className="scrim" onClick={() => setOpen(false)} />
+        <div className="app-main">
+          <header className="app-top"><Logo tag={brand} /><MenuButton open={open} onClick={() => setOpen(!open)} /></header>
+          <main className="container">{children}</main>
+        </div>
+      </div>
     );
   }
   return (
