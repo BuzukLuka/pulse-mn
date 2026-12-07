@@ -11,12 +11,13 @@ const display = Unbounded({ subsets: ["latin", "cyrillic", "cyrillic-ext"], vari
 export const metadata: Metadata = {
   title: "Pulse.mn — Орон нутгийн баталгаатай мэдээлэл",
   description: "Шалгагдаж баталгаажсан орон нутгийн мэдээ, мэдээлэл",
+  other: { google: "notranslate" }, // хөтчийн автомат орчуулга React-ийг унагахаас сэргийлнэ
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#e8432a" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="mn" className={`${body.variable} ${display.variable} ${serif.variable}`}>
+    <html lang="mn" translate="no" className={`notranslate ${body.variable} ${display.variable} ${serif.variable}`}>
       <body><Providers>{children}</Providers></body>
     </html>
   );
